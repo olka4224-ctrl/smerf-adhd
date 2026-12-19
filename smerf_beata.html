@@ -73,6 +73,24 @@
       color: var(--muted);
       white-space: pre-line;
     }
+    .remember-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2f7fc;
+      border-left: 3px solid var(--accent);
+    }
+    .remember-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .remember-box p {
+      font-size: 14px;
+      color: var(--text);
+    }
     .meta {
       margin-top: 16px;
       font-size: 12px;
@@ -89,11 +107,17 @@
       <span class="badge" id="smurf-badge">Dzisiejszy Smerf</span>
       <h1 id="smurf-title">Ładowanie…</h1>
       <p id="smurf-desc">Pobieram dzisiejszą treść.</p>
+      <div class="remember-box" id="smurf-remember-wrap" style="display: none;">
+        <div class="remember-label">PAMIĘTAJ</div>
+        <p id="smurf-remember"></p>
+      </div>
       <div class="meta" id="smurf-meta"></div>
     </div>
   </main>
 
   <script>
+    const FALLBACK_IMAGE = "./assets/001.png";
+
     function normalizeSmurfs(raw) {
       if (Array.isArray(raw)) return raw;
       if (raw && Array.isArray(raw.smurfs)) return raw.smurfs;
@@ -101,7 +125,7 @@
     }
 
     function resolveImage(url) {
-      if (!url) return "./assets/001.png";
+      if (!url) return FALLBACK_IMAGE;
       if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("./")) {
         return url;
       }
@@ -139,13 +163,27 @@
 
         const name = chosen.name || chosen.title || `Smerf #${chosen.id}`;
         const desc = chosen.description || chosen.text || "";
+        const rememberText = chosen.remember || chosen.tip || chosen.survival_tip || "";
         const imgUrl = resolveImage(chosen.image_url || chosen.image);
 
         document.title = `${name} — Smerf dnia`;
         document.getElementById("smurf-title").textContent = name;
         document.getElementById("smurf-desc").textContent = desc;
 
+        const rememberWrap = document.getElementById("smurf-remember-wrap");
+        const rememberEl = document.getElementById("smurf-remember");
+        if (rememberText) {
+          rememberEl.textContent = rememberText;
+          rememberWrap.style.display = "block";
+        } else {
+          rememberWrap.style.display = "none";
+        }
+
         const imgEl = document.getElementById("smurf-img");
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = FALLBACK_IMAGE;
+        };
         imgEl.src = imgUrl;
         imgEl.alt = name;
 
