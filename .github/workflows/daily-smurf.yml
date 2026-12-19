@@ -25,6 +25,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           APP_URL: ${{ secrets.APP_URL }}
+          NOTIFY_IMAGE_URL: ${{ secrets.NOTIFY_IMAGE_URL }}
         run: python scripts/send_daily_smurf.py
 
       - name: Commit updated state.json
