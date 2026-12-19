@@ -11,6 +11,7 @@ TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
 TOPIC = os.environ["NTFY_TOPIC"]
 BASE_URL = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 APP_URL = os.environ.get("APP_URL", "").strip()
+NOTIFY_IMAGE_URL = os.environ.get("NOTIFY_IMAGE_URL", "").strip()
 
 with open("smurfs.json", "r", encoding="utf-8") as f:
     smurfs = json.load(f)
@@ -37,9 +38,12 @@ headers = {
     "Tags": "sparkles",
 }
 if APP_URL:
-    headers["Click"] = APP_URL
-if chosen.get("image_url"):
-    headers["Attach"] = chosen["image_url"]
+    sep = "&" if "?" in APP_URL else "?"
+    headers["Click"] = f"{APP_URL}{sep}id={chosen_id}"
+
+attach_url = NOTIFY_IMAGE_URL or chosen.get("image_url", "")
+if attach_url:
+    headers["Attach"] = attach_url
 
 req = urllib.request.Request(
     f"{BASE_URL}/{TOPIC}",
