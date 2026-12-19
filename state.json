@@ -1,5 +1,7 @@
 {
-  "used_ids": [],
-  "last_sent_date": null,
-  "last_id": null
+  "used_ids": [
+    2
+  ],
+  "last_sent_date": "2026-12-19",
+  "last_id": 2
 }
