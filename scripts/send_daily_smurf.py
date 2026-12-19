@@ -10,6 +10,7 @@ TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
 
 TOPIC = os.environ["NTFY_TOPIC"]
 BASE_URL = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+APP_URL = os.environ.get("APP_URL", "").strip()
 
 with open("smurfs.json", "r", encoding="utf-8") as f:
     smurfs = json.load(f)
@@ -32,10 +33,14 @@ chosen_id = random.choice(remaining)
 chosen = next(s for s in smurfs if s["id"] == chosen_id)
 
 headers = {
-    "Title": chosen["name"].encode("utf-8"),
-    "Attach": chosen["image_url"],
+    "Title": chosen["name"],
     "Tags": "sparkles",
 }
+if APP_URL:
+    headers["Click"] = APP_URL
+if chosen.get("image_url"):
+    headers["Attach"] = chosen["image_url"]
+
 req = urllib.request.Request(
     f"{BASE_URL}/{TOPIC}",
     data=chosen["description"].encode("utf-8"),
