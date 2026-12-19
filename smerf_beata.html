@@ -17,14 +17,16 @@
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       padding: 20px;
+      gap: 16px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .card {
+    .card, .history-card {
       width: 100%;
       max-width: 460px;
       background: var(--card);
@@ -96,6 +98,68 @@
       font-size: 12px;
       color: #7b8d9f;
     }
+    .history-card {
+      padding: 18px 20px;
+    }
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .history-header h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .history-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fbfe;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .history-item:hover {
+      border-color: var(--accent);
+      background: #eef5fb;
+    }
+    .history-item.active {
+      border-color: var(--accent);
+      background: #e8f0fe;
+    }
+    .history-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .history-name {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .history-empty {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -115,6 +179,16 @@
     </div>
   </main>
 
+  <section class="history-card" aria-label="Kalendarz wylosowanych Smerfów">
+    <div class="history-header">
+      <h2>Kalendarz Smerfów</h2>
+      <span class="history-count" id="history-count"></span>
+    </div>
+    <div class="history-list" id="history-list">
+      <p class="history-empty">Brak zapisanych losowań.</p>
+    </div>
+  </section>
+
   <script>
     const FALLBACK_IMAGE = "./assets/001.png";
 
@@ -132,6 +206,48 @@
       return "./" + url.replace(/^\/+/, "");
     }
 
+    function renderHistory(state, smurfsById, activeId) {
+      const listEl = document.getElementById("history-list");
+      const countEl = document.getElementById("history-count");
+      const historyObj = state && typeof state.history === "object" && state.history !== null
+        ? state.history
+        : {};
+
+      const entries = Object.entries(historyObj)
+        .sort((a, b) => b[0].localeCompare(a[0]));
+
+      if (!entries.length) {
+        countEl.textContent = "";
+        listEl.innerHTML = '<p class="history-empty">Brak zapisanych losowań.</p>';
+        return;
+      }
+
+      countEl.textContent = `${entries.length} dni`;
+      listEl.innerHTML = "";
+
+      for (const [dateStr, smurfId] of entries) {
+        const smurf = smurfsById.get(String(smurfId));
+        const name = smurf
+          ? (smurf.name || smurf.title || `Smerf #${smurfId}`)
+          : `Smerf #${smurfId}`;
+
+        const link = document.createElement("a");
+        link.className = "history-item" + (String(smurfId) === String(activeId) ? " active" : "");
+        link.href = `./smerf_beata.html?id=${encodeURIComponent(smurfId)}`;
+
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "history-date";
+        dateSpan.textContent = dateStr;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "history-name";
+        nameSpan.textContent = name;
+
+        link.append(dateSpan, nameSpan);
+        listEl.appendChild(link);
+      }
+    }
+
     async function init() {
       const params = new URLSearchParams(window.location.search);
       const idFromUrl = params.get("id");
@@ -145,6 +261,7 @@
         if (!smurfsRes.ok) throw new Error("Brak smurfs.json");
         const smurfsRaw = await smurfsRes.json();
         const smurfs = normalizeSmurfs(smurfsRaw);
+        const smurfsById = new Map(smurfs.map((s) => [String(s.id), s]));
 
         let state = {};
         if (stateRes.ok) {
@@ -158,6 +275,7 @@
 
         if (!chosen) {
           document.getElementById("smurf-title").textContent = "Brak Smerfów w JSON";
+          renderHistory(state, smurfsById, null);
           return;
         }
 
@@ -187,11 +305,13 @@
         imgEl.src = imgUrl;
         imgEl.alt = name;
 
-        const dateLabel = state.last_sent_date ? `Data: ${state.last_sent_date}` : "";
+        const dateLabel = state.last_sent_date ? `Ostatnie losowanie: ${state.last_sent_date}` : "";
         const idLabel = `ID: ${chosen.id}`;
         document.getElementById("smurf-meta").textContent = [dateLabel, idLabel]
           .filter(Boolean)
           .join(" • ");
+
+        renderHistory(state, smurfsById, chosen.id);
       } catch (err) {
         document.getElementById("smurf-title").textContent = "Nie udało się wczytać Smerfa";
         document.getElementById("smurf-desc").textContent = String(err.message || err);
