@@ -1,65 +1,74 @@
+import datetime
 import json
 import os
 import random
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from pathlib import Path
 import urllib.request
 
-TZ = ZoneInfo("Europe/Warsaw")
-TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
+BASE_URL = "https://olka4224-ctrl.github.io/smerf-adhd"
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "smerf-beata-adhd")
 
-TOPIC = os.environ["NTFY_TOPIC"]
-BASE_URL = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-APP_URL = os.environ.get("APP_URL", "").strip()
-NOTIFY_IMAGE_URL = os.environ.get("NOTIFY_IMAGE_URL", "").strip()
 
-with open("smurfs.json", "r", encoding="utf-8") as f:
-    smurfs = json.load(f)
+def load_json(path: str, default):
+    p = Path(path)
+    if not p.exists():
+        return default
+    return json.loads(p.read_text(encoding="utf-8"))
 
-with open("state.json", "r", encoding="utf-8") as f:
-    state = json.load(f)
 
-if state.get("last_sent_date") == TODAY:
-    raise SystemExit(0)
+def main():
+    smurfs = load_json("smurfs.json", [])
+    if not smurfs:
+        raise RuntimeError("Brak wpisów w smurfs.json")
 
-all_ids = [s["id"] for s in smurfs]
-used = set(state.get("used_ids", []))
-remaining = [i for i in all_ids if i not in used]
+    state = load_json(
+        "state.json",
+        {"used_ids": [], "last_sent_date": None, "last_id": None, "history": {}},
+    )
 
-if not remaining:
-    used = set()
-    remaining = list(all_ids)
+    today = datetime.date.today().isoformat()
+    used_ids = list(state.get("used_ids", []))
+    all_ids = [int(s["id"]) for s in smurfs]
 
-chosen_id = random.choice(remaining)
-chosen = next(s for s in smurfs if s["id"] == chosen_id)
+    remaining = [sid for sid in all_ids if sid not in used_ids]
+    if not remaining:
+        used_ids = []
+        remaining = all_ids
 
-headers = {
-    "Title": chosen["name"],
-    "Tags": "sparkles",
-}
-if APP_URL:
-    sep = "&" if "?" in APP_URL else "?"
-    headers["Click"] = f"{APP_URL}{sep}id={chosen_id}"
+    chosen_id = random.choice(remaining)
+    chosen = next(s for s in smurfs if int(s["id"]) == chosen_id)
 
-attach_url = NOTIFY_IMAGE_URL or chosen.get("image_url", "")
-if attach_url:
-    headers["Attach"] = attach_url
+    used_ids.append(chosen_id)
+    state["used_ids"] = used_ids
+    state["last_sent_date"] = today
+    state["last_id"] = chosen_id
 
-req = urllib.request.Request(
-    f"{BASE_URL}/{TOPIC}",
-    data=chosen["description"].encode("utf-8"),
-    headers=headers,
-    method="POST",
-)
-with urllib.request.urlopen(req, timeout=20) as resp:
-    if resp.status not in (200, 204):
-        raise RuntimeError(f"ntfy error: {resp.status}")
+    # 2 linijki przed zapisem state.json:
+    history = state.setdefault("history", {})
+    history[today] = chosen_id
 
-used.add(chosen_id)
-state["used_ids"] = sorted(used)
-state["last_sent_date"] = TODAY
-state["last_id"] = chosen_id
+    Path("state.json").write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
-with open("state.json", "w", encoding="utf-8") as f:
-    json.dump(state, f, ensure_ascii=False, indent=2)
-    f.write("\n")
+    title = chosen.get("name", f"Smerf #{chosen_id}")
+    desc = chosen.get("description", "")
+    url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
+
+    req = urllib.request.Request(
+        f"https://ntfy.sh/{NTFY_TOPIC}",
+        data=desc.encode("utf-8"),
+        method="POST",
+        headers={
+            "Title": title.encode("utf-8"),
+            "Click": url,
+            "Tags": "blue_heart",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        resp.read()
+
+
+if __name__ == "__main__":
+    main()
