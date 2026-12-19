@@ -3,12 +3,14 @@
     "id": 1,
     "name": "Smerf Hiperfokus",
     "description": "Zaczęłaś od jednej zakładki, a teraz masz otwarte 47 kart i zero kawy.",
+    "remember": "Skoro już wiesz o całym internecie, to weź łyk kawy i zamknij chociaż jedną kartę — reszta poczeka.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/001.png"
   },
   {
     "id": 2,
     "name": "Smerf Zagubiona Karta",
     "description": "W poradni wszystko gotowe, tylko karta dostępu znowu leży pod stosem pism.",
-    "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/001.png"
+    "remember": "W końcu ją znajdziesz, prawda? No właśnie — więc cycki do góry i do przodu!",
+    "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/002.png"
   }
 ]
