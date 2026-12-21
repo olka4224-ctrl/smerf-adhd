@@ -2,8 +2,10 @@ name: Daily Smurf Notification
 
 on:
   schedule:
-    # 07:00 UTC = 08:00 CET (zima) / 09:00 CEST (lato)
-    - cron: '0 7 * * *'
+    # 06:15 UTC = 08:15 CEST (lato) / 07:15 CET (zima)
+    - cron: '15 6 * * *'
+    # 07:15 UTC = 08:15 CET (zima) / 09:15 CEST (lato)
+    - cron: '15 7 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +28,15 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           APP_URL: ${{ secrets.APP_URL }}
           NOTIFY_IMAGE_URL: ${{ secrets.NOTIFY_IMAGE_URL }}
-        run: python scripts/send_daily_smurf.py
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            HOUR=$(TZ="Europe/Warsaw" date +%H)
+            if [ "$HOUR" != "08" ]; then
+              echo "W Polsce jest godzina $HOUR, pomijam."
+              exit 0
+            fi
+          fi
+          python scripts/send_daily_smurf.py
 
       - name: Commit updated state.json
         run: |
