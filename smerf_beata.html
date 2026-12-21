@@ -11,6 +11,7 @@
       --text: #162230;
       --muted: #526477;
       --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --border: #dce7f2;
     }
     * { box-sizing: border-box; }
@@ -63,6 +64,11 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
+    .badge.is-bonus {
+      color: var(--accent-hover);
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+    }
     h1 {
       margin: 0 0 10px;
       font-size: 24px;
@@ -98,6 +104,31 @@
       font-size: 12px;
       color: #7b8d9f;
     }
+    .reroll-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .reroll-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #e8f0fe;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .reroll-btn:hover {
+      border-color: var(--accent);
+      background: #dce8fd;
+    }
+    .reroll-btn:active {
+      transform: scale(0.98);
+    }
+
     .history-card {
       padding: 18px 20px;
     }
@@ -124,7 +155,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -147,6 +178,16 @@
       color: var(--accent);
       white-space: nowrap;
     }
+    .history-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #e8f0fe;
+      border: 1px solid #c7dbfc;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .history-name {
       flex: 1;
       font-size: 14px;
@@ -159,6 +200,107 @@
       font-size: 14px;
       color: var(--muted);
       margin: 0;
+    }
+
+    /* Modal PIN w palecie błękitu #2563eb */
+    .pin-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(22, 34, 48, 0.45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pin-backdrop.is-open { display: flex; }
+    .pin-modal {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px rgba(22, 34, 48, 0.22);
+    }
+    .pin-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f2f7fc;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pin-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #e8f0fe;
+    }
+    .pin-modal h2 { margin: 0 0 6px; font-size: 20px; }
+    .pin-modal p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 22px;
+      letter-spacing: 0.45em;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8fbfe;
+      color: var(--text);
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .pin-error {
+      min-height: 20px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .pin-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pin-cancel, .pin-confirm {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pin-cancel {
+      border: 1px solid var(--border);
+      background: #f2f7fc;
+      color: var(--text);
+    }
+    .pin-cancel:hover {
+      border-color: var(--accent);
+      background: #e8f0fe;
+    }
+    .pin-confirm {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+    .pin-confirm:hover {
+      background: var(--accent-hover);
     }
   </style>
 </head>
@@ -176,6 +318,11 @@
         <p id="smurf-remember"></p>
       </div>
       <div class="meta" id="smurf-meta"></div>
+      <div class="reroll-wrap">
+        <button id="open-pin-btn" type="button" class="reroll-btn">
+          🎲 Wylosuj kolejnego Smerfa (PIN)
+        </button>
+      </div>
     </div>
   </main>
 
@@ -189,8 +336,42 @@
     </div>
   </section>
 
+  <div id="pin-backdrop" class="pin-backdrop" aria-hidden="true">
+    <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+      <button id="close-pin-btn" type="button" class="pin-close" aria-label="Zamknij">✕</button>
+      <h2 id="pin-title">Kod PIN</h2>
+      <p>Wpisz 4-cyfrowy PIN, aby wylosować dodatkowego Smerfa na dziś.</p>
+      <input
+        id="pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        pattern="[0-9]*"
+        placeholder="••••"
+        autocomplete="off"
+        class="pin-input"
+      />
+      <div id="pin-error" class="pin-error" aria-live="polite"></div>
+      <div class="pin-actions">
+        <button id="cancel-pin-btn" type="button" class="pin-cancel">Zamknij</button>
+        <button id="confirm-pin-btn" type="button" class="pin-confirm">Zatwierdź</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FALLBACK_IMAGE = "./assets/000.png";
+    const EXPECTED_PIN = "2468";
+    const BONUS_HISTORY_KEY = "smerf_bonus_history_v1";
+    const BONUS_USED_KEY = "smerf_bonus_used_v1";
+
+    let appData = {
+      smurfs: [],
+      smurfsById: new Map(),
+      state: {},
+      activeId: null,
+      activeIsBonus: false,
+    };
 
     function normalizeSmurfs(raw) {
       if (Array.isArray(raw)) return raw;
@@ -206,51 +387,239 @@
       return "./" + url.replace(/^\/+/, "");
     }
 
-    function renderHistory(state, smurfsById, activeId) {
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function renderSmurf(chosen, state, isBonus = false) {
+      const name = chosen.name || chosen.title || `Smerf #${chosen.id}`;
+      const desc = chosen.description || chosen.text || "";
+      const rememberText = chosen.remember || chosen.tip || chosen.survival_tip || "";
+      const imgUrl = resolveImage(chosen.image_url || chosen.image);
+
+      document.title = `${name} — Smerf dnia`;
+      const badgeEl = document.getElementById("smurf-badge");
+      badgeEl.textContent = isBonus ? "Bonusowy Smerf na dziś" : "Dzisiejszy Smerf";
+      badgeEl.classList.toggle("is-bonus", isBonus);
+
+      document.getElementById("smurf-title").textContent = name;
+      document.getElementById("smurf-desc").textContent = desc;
+
+      const rememberWrap = document.getElementById("smurf-remember-wrap");
+      const rememberEl = document.getElementById("smurf-remember");
+      if (rememberText) {
+        rememberEl.textContent = rememberText;
+        rememberWrap.style.display = "block";
+      } else {
+        rememberWrap.style.display = "none";
+      }
+
+      const imgEl = document.getElementById("smurf-img");
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_IMAGE;
+      };
+      imgEl.src = imgUrl;
+      imgEl.alt = name;
+
+      const dateLabel = state.last_sent_date ? `Ostatnie losowanie: ${state.last_sent_date}` : "";
+      const idLabel = `ID: ${chosen.id}`;
+      document.getElementById("smurf-meta").textContent = [dateLabel, idLabel]
+        .filter(Boolean)
+        .join(" • ");
+    }
+
+    function renderHistory(state, smurfsById, activeId, activeTs = null) {
       const listEl = document.getElementById("history-list");
       const countEl = document.getElementById("history-count");
+
       const historyObj = state && typeof state.history === "object" && state.history !== null
         ? state.history
         : {};
+      const bonusEntries = loadJson(BONUS_HISTORY_KEY, []);
 
-      const entries = Object.entries(historyObj)
-        .sort((a, b) => b[0].localeCompare(a[0]));
+      const items = [];
+      for (const [dateStr, smurfId] of Object.entries(historyObj)) {
+        items.push({
+          date: dateStr,
+          id: smurfId,
+          bonus: false,
+          ts: Date.parse(`${dateStr}T08:15:00`) || 0,
+        });
+      }
+      for (const entry of bonusEntries) {
+        if (!entry || entry.id == null || !entry.date) continue;
+        items.push({
+          date: entry.date,
+          id: entry.id,
+          bonus: true,
+          ts: Number(entry.ts) || 0,
+        });
+      }
 
-      if (!entries.length) {
+      items.sort((a, b) => b.date.localeCompare(a.date) || b.ts - a.ts);
+
+      if (!items.length) {
         countEl.textContent = "";
         listEl.innerHTML = '<p class="history-empty">Brak zapisanych losowań.</p>';
         return;
       }
 
-      countEl.textContent = `${entries.length} dni`;
+      const uniqueDays = new Set(items.map((x) => x.date)).size;
+      countEl.textContent = `${uniqueDays} dni`;
       listEl.innerHTML = "";
 
-      for (const [dateStr, smurfId] of entries) {
-        const smurf = smurfsById.get(String(smurfId));
+      for (const item of items) {
+        const smurf = smurfsById.get(String(item.id));
         const name = smurf
-          ? (smurf.name || smurf.title || `Smerf #${smurfId}`)
-          : `Smerf #${smurfId}`;
+          ? (smurf.name || smurf.title || `Smerf #${item.id}`)
+          : `Smerf #${item.id}`;
+
+        const isActive = activeTs != null
+          ? item.ts === activeTs
+          : (!item.bonus && String(item.id) === String(activeId));
 
         const link = document.createElement("a");
-        link.className = "history-item" + (String(smurfId) === String(activeId) ? " active" : "");
-        link.href = `./smerf_beata.html?id=${encodeURIComponent(smurfId)}`;
+        link.className = "history-item" + (isActive ? " active" : "");
+        link.href = item.bonus
+          ? `./smerf_beata.html?id=${encodeURIComponent(item.id)}&bonus=1&ts=${encodeURIComponent(item.ts)}`
+          : `./smerf_beata.html?id=${encodeURIComponent(item.id)}`;
 
         const dateSpan = document.createElement("span");
         dateSpan.className = "history-date";
-        dateSpan.textContent = dateStr;
+        dateSpan.textContent = item.date;
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "history-name";
         nameSpan.textContent = name;
 
         link.append(dateSpan, nameSpan);
+
+        if (item.bonus) {
+          const tag = document.createElement("span");
+          tag.className = "history-tag";
+          tag.textContent = "bonus";
+          link.append(tag);
+        }
+
         listEl.appendChild(link);
       }
     }
 
+    function pickBonusSmurfId() {
+      const allIds = appData.smurfs.map((s) => Number(s.id)).filter((n) => !Number.isNaN(n));
+      if (!allIds.length) return null;
+
+      const used = new Set(loadJson(BONUS_USED_KEY, []).map(Number));
+      const stateUsed = Array.isArray(appData.state.used_ids) ? appData.state.used_ids : [];
+      for (const id of stateUsed) used.add(Number(id));
+      for (const entry of loadJson(BONUS_HISTORY_KEY, [])) {
+        if (entry && entry.id != null) used.add(Number(entry.id));
+      }
+      if (appData.activeId != null) used.add(Number(appData.activeId));
+
+      let available = allIds.filter((id) => !used.has(id));
+      if (!available.length) {
+        saveJson(BONUS_USED_KEY, []);
+        available = allIds.filter((id) => id !== Number(appData.activeId));
+        if (!available.length) available = allIds;
+      }
+
+      const chosenId = available[Math.floor(Math.random() * available.length)];
+      const updatedUsed = new Set(loadJson(BONUS_USED_KEY, []).map(Number));
+      updatedUsed.add(chosenId);
+      saveJson(BONUS_USED_KEY, Array.from(updatedUsed));
+      return chosenId;
+    }
+
+    function openPinModal() {
+      const backdrop = document.getElementById("pin-backdrop");
+      const input = document.getElementById("pin-input");
+      const error = document.getElementById("pin-error");
+      input.value = "";
+      error.textContent = "";
+      backdrop.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closePinModal() {
+      const backdrop = document.getElementById("pin-backdrop");
+      backdrop.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.getElementById("pin-error").textContent = "";
+    }
+
+    function handlePinConfirm() {
+      const input = document.getElementById("pin-input");
+      const error = document.getElementById("pin-error");
+      if (input.value.trim() !== EXPECTED_PIN) {
+        error.textContent = "Nieprawidłowy PIN.";
+        input.select();
+        return;
+      }
+
+      const nextId = pickBonusSmurfId();
+      if (nextId == null) return;
+
+      const today = getTodayDateStr();
+      const ts = Date.now();
+      const bonusHistory = loadJson(BONUS_HISTORY_KEY, []);
+      bonusHistory.unshift({ date: today, id: nextId, bonus: true, ts });
+      saveJson(BONUS_HISTORY_KEY, bonusHistory);
+
+      closePinModal();
+
+      const chosen = appData.smurfsById.get(String(nextId));
+      if (chosen) {
+        appData.activeId = chosen.id;
+        appData.activeIsBonus = true;
+        renderSmurf(chosen, appData.state, true);
+        renderHistory(appData.state, appData.smurfsById, chosen.id, ts);
+      }
+    }
+
+    function bindPinEvents() {
+      document.getElementById("open-pin-btn").addEventListener("click", openPinModal);
+      document.getElementById("close-pin-btn").addEventListener("click", closePinModal);
+      document.getElementById("cancel-pin-btn").addEventListener("click", closePinModal);
+      document.getElementById("confirm-pin-btn").addEventListener("click", handlePinConfirm);
+
+      const input = document.getElementById("pin-input");
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handlePinConfirm();
+        if (e.key === "Escape") closePinModal();
+      });
+
+      document.getElementById("pin-backdrop").addEventListener("click", (e) => {
+        if (e.target.id === "pin-backdrop") closePinModal();
+      });
+    }
+
     async function init() {
+      bindPinEvents();
+
       const params = new URLSearchParams(window.location.search);
       const idFromUrl = params.get("id");
+      const isBonusUrl = params.get("bonus") === "1";
+      const tsFromUrl = params.get("ts") ? Number(params.get("ts")) : null;
 
       try {
         const [smurfsRes, stateRes] = await Promise.all([
@@ -268,6 +637,8 @@
           state = await stateRes.json();
         }
 
+        appData = { smurfs, smurfsById, state, activeId: null, activeIsBonus: isBonusUrl };
+
         const targetId = idFromUrl ?? state.last_id;
         const chosen =
           smurfs.find((s) => String(s.id) === String(targetId)) ||
@@ -275,43 +646,13 @@
 
         if (!chosen) {
           document.getElementById("smurf-title").textContent = "Brak Smerfów w JSON";
-          renderHistory(state, smurfsById, null);
+          renderHistory(state, smurfsById, null, null);
           return;
         }
 
-        const name = chosen.name || chosen.title || `Smerf #${chosen.id}`;
-        const desc = chosen.description || chosen.text || "";
-        const rememberText = chosen.remember || chosen.tip || chosen.survival_tip || "";
-        const imgUrl = resolveImage(chosen.image_url || chosen.image);
-
-        document.title = `${name} — Smerf dnia`;
-        document.getElementById("smurf-title").textContent = name;
-        document.getElementById("smurf-desc").textContent = desc;
-
-        const rememberWrap = document.getElementById("smurf-remember-wrap");
-        const rememberEl = document.getElementById("smurf-remember");
-        if (rememberText) {
-          rememberEl.textContent = rememberText;
-          rememberWrap.style.display = "block";
-        } else {
-          rememberWrap.style.display = "none";
-        }
-
-        const imgEl = document.getElementById("smurf-img");
-        imgEl.onerror = () => {
-          imgEl.onerror = null;
-          imgEl.src = FALLBACK_IMAGE;
-        };
-        imgEl.src = imgUrl;
-        imgEl.alt = name;
-
-        const dateLabel = state.last_sent_date ? `Ostatnie losowanie: ${state.last_sent_date}` : "";
-        const idLabel = `ID: ${chosen.id}`;
-        document.getElementById("smurf-meta").textContent = [dateLabel, idLabel]
-          .filter(Boolean)
-          .join(" • ");
-
-        renderHistory(state, smurfsById, chosen.id);
+        appData.activeId = chosen.id;
+        renderSmurf(chosen, state, isBonusUrl);
+        renderHistory(state, smurfsById, chosen.id, isBonusUrl ? tsFromUrl : null);
       } catch (err) {
         document.getElementById("smurf-title").textContent = "Nie udało się wczytać Smerfa";
         document.getElementById("smurf-desc").textContent = String(err.message || err);
