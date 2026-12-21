@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twój Codzienny Smerf</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #1b3b6f 0%, #2c6e91 55%, #8ecae6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #102a43;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(16, 42, 67, 0.25);
+    }
+    .hero-img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #0b4f8c;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #486581;
+      margin-bottom: 20px;
+    }
+    .step-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .step-btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #0b7dda;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #e6f4ff;
+      color: #0b4f8c;
+      border: 1px solid #b3dcff;
+    }
+    .btn-ghost {
+      background: #f0f4f8;
+      color: #334e68;
+      margin-bottom: 0;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #829ab1;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Podmień src na nazwę swojej grafiki powitalnej, np. assets/000.png -->
+    <img src="assets/000.png" alt="Twój Smerf" class="hero-img">
+    <h1>Wesołych Świąt!</h1>
+    <p>Codziennie rano, w drodze do pracy, dostaniesz ode mnie Smerfa ADHD na dobry początek dnia. Wystarczą 2 szybkie kroki (które prawdopodobnie za moment wykonam za Ciebie 😉):</p>
+
+    <a href="https://apps.apple.com/pl/app/ntfy/id1625396347" class="step-btn btn-primary" target="_blank" rel="noopener">
+      1. Pobierz aplikację 
+    </a>
+
+    <!-- Podmień TWOJ_TEMAT na swój właściwy temat z NTFY_TOPIC -->
+    <a href="ntfy://ntfy.sh/smerf_beata_94827" class="step-btn btn-secondary">
+      2. Potwierdź, że chcesz otrzymywać Smerfy
+    </a>
+
+    <a href="smerf_beata.html" class="step-btn btn-ghost">
+      Zobacz dzisiejszego Smerfa
+    </a>
+
+    <div class="hint">
+      Po kliknięciu kroku 2 w aplikacji ntfy kliknij „Subscribe” i zezwól na powiadomienia.
+    </div>
+  </div>
+</body>
+</html>
