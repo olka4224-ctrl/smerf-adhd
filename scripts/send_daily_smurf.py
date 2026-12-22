@@ -55,6 +55,8 @@ def main():
     title = chosen.get("name", f"Smerf #{chosen_id}")
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
+    icon_url = f"{BASE_URL}/assets/000.png"
+
 
     req = urllib.request.Request(
         f"https://ntfy.sh/{NTFY_TOPIC}",
@@ -63,6 +65,7 @@ def main():
         headers={
             "Title": title.encode("utf-8"),
             "Click": url,
+            "Icon": icon_url,
             "Tags": "blue_heart",
         },
     )
