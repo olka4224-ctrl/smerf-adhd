@@ -9,7 +9,7 @@
   {
     "id": 2,
     "name": "🔑 Smerf Zapominalski",
-    "description": "Klucze. Szkoda, że nie da się zadzwonić na klucze. Nie zgubiłaś ich - po  prostu nie wiesz gdzie leżą w danym momencie.",
+    "description": "Klucze znowu włączyły tryb ninja. Nie zgubiłaś ich – po prostu postanowiły pobawić się z Tobą w chowanego dokładnie wtedy, gdy masz 2 minuty do wyjścia.",
     "remember": "Zrób jedno stałe miejsce przy drzwiach na klucze — ratuje nerwy (nie tylko Twoje) ;)",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/002.png"
   },
@@ -23,21 +23,21 @@
   {
     "id": 4,
     "name": "🛠️ Smerf Zosia Samosia",
-    "description": "Poproszenie o pomoc trwałoby dwie minuty, więc oczywiście robisz wszystko sama, w pięć razy dłuższym czasie, żeby było dokładnie po Twojemu.",
+    "description": "Poproszenie o pomoc zajęłoby 2 minuty, więc oczywiście wolisz walczyć z tym sama przez półtorej godziny, klnąc pod nosem – ale za to będzie zrobione dokładnie tak, jak chciał Twój mózg.",
     "remember": "Oddaj dziś jedną drobną rzecz komuś innemu — świat się nie zawali.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/004.png"
   },
   {
     "id": 5,
     "name": "🗂️ Smerf Otwarta Zakładka",
-    "description": "Masz otwarte 47 kart w przeglądarce i dokładnie tyle samo niedokończonych wątków w głowie. 'Wszystkie są teraz absolutnie potrzebne!'.",
+    "description": "Masz otwarte 47 kart w przeglądarce, a z jednej z nich cicho gra muzyka i nie wiesz z której. Ale spokojnie – każda z nich jest 'absolutnie kluczowa do przeżycia' i nie wolno ich zamknąć!",
     "remember": "Zapisz linki do jednego folderu 'Na później' i zamknij choć połowę.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/005.png"
   },
   {
     "id": 6,
     "name": "⏳ Smerf Odkładalski",
-    "description": "To zadanie zajmie pięć minut. Od trzech dni siedzisz obok niego, czujesz ogromny paraliż wykonawczy i myślisz o nim co dwadzieścia sekund.",
+    "description": "To zadanie zajmie dosłownie 5 minut. Dlatego od trzech dni siedzisz obok niego, patrzycie na siebie wrogo i przeżywasz dramat egzystencjalny co 20 sekund.",
     "remember": "Powiedz sobie: 'Zrobię tylko pierwsze 2 minuty'. Reszta pójdzie sama.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/006.png"
   },
@@ -58,14 +58,14 @@
   {
     "id": 9,
     "name": "⏰ Smerf Ślepoty Czasowej",
-    "description": "Byłaś pewna, że dojedziesz w 10 minut. Nigdy się nie udaje. Twoje wewnętrzne 'zaraz' ma długość od 3 minut do 2 godzin.",
+    "description": "Byłaś święcie przekonana, że dojazd zajmie 10 minut. Statystyka i korki mówią co innego. Twoje 'już wychodzę' to jednostka czasu gdzieś między 3 minutami a następną epoką lodowcową.",
     "remember": "Dolicz stałe 15 minut zapasu do każdego wyjścia z domu.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/009.png"
   },
   {
     "id": 10,
     "name": "☕ Smerf Zimna Kawa",
-    "description": "Zrobiłaś sobie pyszną, gorącą kawę. Znalazłaś ją sześć godzin później w na blacie w kuchni… trzeci raz w tym tygodniu.",
+    "description": "Zrobiłaś sobie pyszną, gorącą kawę. Odkryłaś ją sześć godzin później na blacie, zimną jak spojrzenie szefa w poniedziałek rano. Trzeci raz w tym tygodniu – to już tradycja.",
     "remember": "Kubek termiczny z zamknięciem to Twój najlepszy przyjaciel.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/010.png"
   },
@@ -79,21 +79,21 @@
   {
     "id": 12,
     "name": "⚡ Smerf Szybka Riposta",
-    "description": "Ktoś zadał zwykłe pytanie, a Twój mózg w sekundę wymyślił błyskotliwy komentarz i trzy dygresje. Dobrze, że ludzie za Tobą nadążają!",
+    "description": "Ktoś zadał zwykłe 'co słychać?', a Twój mózg w 0,3 sekundy wygenerował błyskotliwą ripostę, żart i trzy dygresje. Brawo, jeśli rozmówca nadążył bez notatnika!",
     "remember": "Pauza na jeden wdech przed odpowiedzią potrafi zdziałać cuda.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/012.png"
   },
   {
     "id": 13,
     "name": "🚪 Smerf Gdzie Ja Szłam",
-    "description": "Weszłaś do kuchni z poczuciem ważnej misji. Stanęłaś na środku i… całkowita pustka. Nawet nie pamiętasz, z którego pokoju przyszłaś.",
+    "description": "Weszłaś do kuchni z poczuciem absolutnie kluczowej misji. Stanęłaś na środku i… błąd 404. Mózg usunął plik z zadaniem i teraz tylko się rozglądasz jak turysta.",
     "remember": "Wróć w poprzednie miejsce — widok rzeczy często przywraca pamięć.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/013.png"
   },
   {
     "id": 14,
     "name": "🗣️ Smerf Dygresja",
-    "description": "Chciałaś opowiedzieć, co tam dziś w pracy, ale po drodze pojawił się temat średniowiecznych zamków, psów i Twoich wakacji sprzed dekady.",
+    "description": "Miało być krótkie 'co u mnie w pracy', a wyszedł wykład o średniowiecznych zamkach, śmiesznych psach i Twoich wakacjach sprzed dekady. Sama nie pamiętasz, gdzie był początek.",
     "remember": "Twoje historie są najlepsze — czasem tylko zapytaj 'na czym skończyłam?'.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/014.png"
   },
@@ -107,28 +107,28 @@
   {
     "id": 16,
     "name": "✍️ Smerf Perfekcjonista",
-    "description": "Miałaś napisać 1 kartkę A4 Spędziłaś 2 godziny na poprawie pierwszego zdania, aż w końcu stwierdziłaś, że napiszesz to jutro.",
+    "description": "Miałaś napisać 1 kartkę A4. Spędziłaś 2 godziny na poprawie pierwszego zdania, aż w końcu stwierdziłaś, że napiszesz to jutro.",
     "remember": "Lepsze 'wystarczająco dobre i wysłane' niż 'idealne w szkicach'.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/016.png"
   },
   {
     "id": 17,
     "name": "🛍️ Smerf Zakupoholik",
-    "description": "Poszłaś tylko po papier toaletowy i bułki. Wróciłaś z dwoma świeczkami, doniczką i bez papieru toaletowego.",
+    "description": "Misja prosta: papier toaletowy i bułki. Wróciłaś z dwiema świeczkami, śmieszną doniczką i poczuciem sukcesu. Papieru oczywiście dalej nie ma, ale to nie jest ważne.",
     "remember": "Zrób krótką listę w telefonie i zaglądaj do niej przed kasą.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/017.png"
   },
   {
     "id": 18,
     "name": "💧 Smerf Zapomniana Woda",
-    "description": "Jest 16:00, boli Cię głowa i dopiero teraz dociera do Ciebie, że od rana wypiłaś tylko trzy łyki kawy. Szklanka dalej stoi, a głowa dalej boli.",
+    "description": "Jest 16:00, głowa pulsuje i nagle doznajesz olśnienia: od rana w Twoim organizmie krążą tylko trzy łyki kawy i ambicja. Szklanka z wodą patrzy na Ciebie z wyrzutem.",
     "remember": "Wypij teraz 4 duże łyki wody. Twój mózg od razu podziękuje.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/018.png"
   },
   {
     "id": 19,
     "name": "🎧 Smerf Przebodźcowany",
-    "description": "Metka w bluzce gryzie, ktoś głośno oddycha, a światło jest za jasne. Najchętniej zamieszkałabyś na chwilę w cichej, ciemnej jaskini.",
+    "description": "Metka w bluzce prowadzi z Tobą wojnę, ktoś za głośno mruga, a lampa świeci prosto w duszę. Oficjalnie zgłaszasz chęć przeprowadzki do cichej, ciemnej jaskini.",
     "remember": "Załóż słuchawki z wyciszeniem albo wyłącz jedno źródło dźwięku.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/019.png"
   },
@@ -142,14 +142,14 @@
   {
     "id": 21,
     "name": "🌙 Smerf Nocna Wena",
-    "description": "Przez cały dzień zero pomysłów, a o 1:47 w nocy nagle dostajesz olśnienia i chcesz przemeblować całe mieszkanie oraz nauczyć się włoskiego.",
+    "description": "W dzień mózg był w trybie 'drzemka', ale o 1:47 w nocy nagle dostaje Nobla. Chcesz przemeblować pokój, zapisać się na boks i płynnie mówić po włosku do rana.",
     "remember": "Zapisz pomysł w notatkach i idź spać — jutro też będzie świetny.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/021.png"
   },
   {
     "id": 22,
     "name": "⏳ Smerf Tryb Czekania",
-    "description": "Masz jedno spotkanie o 16:00, więc już od 9:00 nie możesz zacząć niczego innego. Tylko siedzisz i czekasz, aż wybije godzina.",
+    "description": "Masz jedno spotkanie o 16:00, więc oficjalnie od 9:00 Twój dzień jest zamrożony. Nie możesz zacząć niczego nowego, bo 'przecież zaraz trzeba wyjść'.",
     "remember": "Ustaw budzik na 30 minut przed wyjściem — odzyskasz cały poranek.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/022.png"
   },
@@ -170,462 +170,462 @@
   {
     "id": 25,
     "name": "🩹 Smerf Tajemniczy Siniak",
-    "description": "Zauważyłaś nowego siniaka na nodze i kompletnie nie wiesz, czy to od rogu stołu, drzwi czy klamki. Po prostu kolejny ślad po ADHD.",
+    "description": "Nowy siniak na nodze. Pochodzenie: ściśle tajne. Podejrzani: róg stołu, futryna albo grawitacja. Po prostu kolejna pamiątka z codziennej walki z meblami.",
     "remember": "Nie analizuj, skąd jest — czasem meble po prostu wchodzą nam w drogę.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/025.png"
   },
   {
     "id": 26,
     "name": "🎵 Smerf Pętla Muzyczna",
-    "description": "Jedna linijka przypadkowej piosenki gra Ci w głowie bez przerwy od 6:30 rano. Zero opcji przewijania.",
+    "description": "Od 6:30 rano Twój wewnętrzny DJ puszcza w kółko jedną, jedyną linijkę przypadkowej piosenki. Bez przycisku 'stop', za to z pełnym przekonaniem.",
     "remember": "Włącz całą piosenkę od początku do końca — często pomaga zamknąć pętlę.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/026.png"
   },
   {
     "id": 27,
     "name": "🗣️ Smerf Bez Filtra",
-    "description": "Powiedziałaś na głos dokładnie to, co pomyślałaś, zanim mózg zdążył sprawdzić, czy to wypada. Przynajmniej nikt nie ma wątpliwości!",
+    "description": "Myśl przeskoczyła prosto na język, omijając wszystkie bramki bezpieczeństwa i cenzury. Przynajmniej ludzie zawsze wiedzą, na czym stoją!",
     "remember": "Twoja szczerość jest uroczą supermocą — czasem tylko dodaj uśmiech.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/027.png"
   },
   {
     "id": 28,
     "name": "🔌 Smerf Dwa Procent",
-    "description": "Telefon ma 2% baterii, ładowarka jest półtora metra od Ciebie, ale wstawanie po nią wydaje się dziś wyprawą na Mount Everest.",
+    "description": "Telefon umiera na 2% baterii. Ładowarka leży półtora metra dalej, ale w tej chwili wymagałoby to sprzętu wspinaczkowego i ekipy ratunkowej.",
     "remember": "Trzymaj zapasowy długi kabel przy łóżku i na kanapie, a najlepiej 3.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/028.png"
   },
   {
     "id": 29,
     "name": "📋 Smerf Lista List",
-    "description": "Stworzyłaś piękną, kolorową listę rzeczy do zrobienia. Jesteś z niej tak dumna, że nie masz już siły jej realizować.",
+    "description": "Stworzyłaś tak piękną, kolorową i idealnie posegregowaną listę zadań, że podziwianie jej wyczerpało 100% energii na samą realizację.",
     "remember": "Wybierz tylko jedną rzecz z listy — po niej już wygrałaś dzień.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/029.png"
   },
   {
     "id": 30,
     "name": "📱 Smerf Telefonista",
-    "description": "Szukasz telefonu. Znowu. O tych poszukiwaniach możnaby napisać księżkę. Co z tego że da się na niego zadzwonić skoro i tak jest rozładowany. W końcu i tak się znajdzie, prawda?",
+    "description": "Znowu szukasz telefonu. Mogłabyś napisać o tym kryminał w trzech tomach. Nawet nie ma jak na niego zadzwonić, bo oczywiście jest rozładowany. Trzymamy kciuki!",
     "remember": "Śmiech z samej siebie to najlepszy lek na codzienny chaos.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/030.png"
   },
   {
     "id": 31,
     "name": "🤔 Smerf Analizator",
-    "description": "Ktoś odpisał zwykłe 'ok' bez buźki. Przez pół godziny zastanawiasz się, czy na pewno nie jest na Ciebie zły.",
+    "description": "Ktoś odpisał 'ok' bez uśmiechu i z kropką. Przez następne pół godziny Twój mózg prowadzi śledztwo kryminalne: 'Czy on mnie jeszcze lubi?!'.",
     "remember": "Prawie na pewno nie chodzi o Ciebie — po prostu ktoś szybko pisał.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/031.png"
   },
   {
     "id": 32,
     "name": "🦸 Smerf Kryzysowy Bohater",
-    "description": "Gdy wszystko się sypie i inni panikują, Ty jedna dostajesz jasności umysłu i ratujesz sytuację jak z filmu akcji.",
+    "description": "Gdy wszystko płonie i reszta świata biega w kółko, Ty nagle dostajesz laserowego skupienia i ratujesz dzień jak bohaterka filmu akcji. Adrenalina to Twoje paliwo!",
     "remember": "Pamiętaj o swojej największej sile — Twój mózg błyszczy w działaniu!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/032.png"
   },
   {
     "id": 33,
     "name": "🔖 Smerf Zbieracz Zakładek",
-    "description": "Otwierasz setki kart, zakładek, artykułów, poradników i pomysłów na komputerze, jakbyś planowała przeżyć pięć równoległych wcieleń.",
+    "description": "Zbierasz zakładki, poradniki i artykuły z takim zapałem, jakbyś miała w planie przeżyć pięć równoległych wcieleń i w każdym z nich coś przeczytać.",
     "remember": "Obejrzyj dziś jedną zapisaną rzecz albo zrób szybkie porządki.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/033.png"
   },
   {
     "id": 34,
     "name": "🚗 Smerf Zapomniany Przystanek",
-    "description": "Zamyśliłaś się w aucie i minęłaś swój skręt, bo właśnie wymyślałaś idealną odpowiedź na rozmowę sprzed trzech lat.",
+    "description": "Zamyśliłaś się i przejechałaś swój zjazd, bo w głowie właśnie wygrałaś kłótnię sprzed trzech lat genialną ripostą. Warto było!",
     "remember": "Każdy objazd to nowa mała przygoda (i darmowe 5 minut muzyki).",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/034.png"
   },
   {
     "id": 35,
     "name": "💡 Smerf Błyskawiczny Pomysł",
-    "description": "Masz dwadzieścia genialnych pomysłów na minutę i żaden nie chce poczekać, aż skończysz zapisywać poprzedni.",
+    "description": "W Twojej głowie trwa właśnie licytacja dwudziestu genialnych pomysłów na minutę i żaden nie chce stanąć grzecznie w kolejce do zanotowania.",
     "remember": "Nagrywaj krótkie notatki głosowe — najszybszy sposób na złapanie myśli.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/035.png"
   },
   {
     "id": 36,
     "name": "🧺 Smerf Pranie w Bębnie",
-    "description": "Pralka skończyła dwie godziny temu. Wiesz o tym. Pamiętasz o tym. Ale ciało jeszcze nie podjęło decyzji, żeby wstać.",
+    "description": "Pralka skończyła dwie godziny temu. Pamiętasz o tym co pięć minut. Twoje ciało po prostu czeka na oficjalną zgodę z centrali, żeby wreszcie wstać.",
     "remember": "Idź powiesić pranie ze słuchawkami i ulubionym podcastem.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/036.png"
   },
   {
     "id": 37,
     "name": "📱 Smerf Królik Dopaminowy",
-    "description": "Skaczesz od rolki do rolki, szukając jednego małego bodźca, który wreszcie da trochę energii na resztę dnia.",
+    "description": "Przewijasz rolki z prędkością światła, polując na ten jeden mały okruszek dopaminy, który da Ci siłę wstać i wreszcie coś zrobić.",
     "remember": "Zrób 5 podskoków albo wypij coś zimnego — resetuje mózg szybciej niż ekran.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/037.png"
   },
   {
     "id": 38,
     "name": "🤫 Smerf Szeptacz",
-    "description": "Masz dość hałasu i mówienia. Najchętniej komunikowałabyś się dziś wyłącznie za pomocą memów i kiwania głową.",
+    "description": "Limit słów na dziś został wyczerpany. Oficjalnie przechodzisz na komunikację wyłącznie za pomocą memów, westchnień i porozumiewawczego kiwania głową.",
     "remember": "Daj bliskim znać: 'Dziś mam tryb cichy'. Zrozumieją!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/038.png"
   },
   {
     "id": 39,
     "name": "🦉 Smerf Nocny Odkrywca",
-    "description": "O północy nagle musisz wiedzieć, jak buduje się tamy bobrów i dlaczego flamingi są różowe. Sen może poczekać.",
+    "description": "Jest północ, więc to oczywiście idealny moment, żeby dogłębnie zbadać, jak bobry budują tamy i dlaczego flamingi są różowe. Sen poczeka!",
     "remember": "Zrób zrzut ekranu z pytaniem na rano i przykryj oczy.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/039.png"
   },
   {
     "id": 40,
     "name": "🚶 Smerf Puste Ręce",
-    "description": "Przeszłaś pół mieszkania, żeby po coś sięgnąć, i wróciłaś dokładnie z tym, co trzymałaś od początku — albo z zupełnie inną rzeczą.",
+    "description": "Przeszłaś pół mieszkania z ważną misją. Wróciłaś albo z pustymi rękami, albo z kompletnie losowym przedmiotem, który po drodze przyciągnął Twój wzrok.",
     "remember": "Zanucz na głos nazwę rzeczy, po którą idziesz.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/040.png"
   },
   {
     "id": 41,
     "name": "🕵️ Smerf Detektyw Emocji",
-    "description": "Wyczuwasz zmianę tonu głosu w 0,2 sekundy i od razu analizujesz dziesięć możliwych scenariuszy, co to oznacza.",
+    "description": "Wykrywasz zmianę tonu głosu szybciej niż radar policyjny i w sekundę rozpisujesz dziesięć możliwych scenariuszy końca świata.",
     "remember": "Nie zgaduj w ciemno — jeśli coś Cię martwi, po prostu spytaj.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/041.png"
   },
   {
     "id": 42,
     "name": "🧊 Smerf Mrożonka",
-    "description": "Leżysz i się nie ruszasz. A nawet jak się ruszasz to się nie ruszasz. Zimno, ciemno i ponuro - to Twoje klimaty.",
+    "description": "Włączył się tryb hibernacji. Leżysz i się nie ruszasz, a nawet jak się ruszasz, to tak naprawdę się nie ruszasz. Zimowy koc to teraz Twoja skorupa.",
     "remember": "Spróbuj wstać i coś zrobić - cokolwiek. To nic, że to nie sprawi Ci przyjemności. Nie pozwól sobie zamarznąć na dłużej.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/042.png"
   },
   {
     "id": 43,
     "name": "👕 Smerf Deska z Ubraniami",
-    "description": "Na desce do prasowania rośnie góra ubrań 'jeszcze nie do prania, ale już nie do szafy' albo 'trzeba schować, ale mi się nie chce'. Ma już swoją osobowość i imię.",
+    "description": "Na desce do prasowania wyrosła góra ubrań 'już nie do szafy, jeszcze nie do prania'. Jest tak stabilna, że wkrótce zacznie płacić czynsz.",
     "remember": "Wrzuć dziś na wieszak chociaż dwie rzeczy — wystarczy!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/043.png"
   },
   {
     "id": 44,
     "name": "📺 Smerf Maraton Serialowy",
-    "description": "Miał być jeden odcinek przed snem. Oglądasz piąty i zastanawiasz się, czy warto w ogóle kłaść się spać przed budzikiem.",
+    "description": "Miał być 'jeden szybki odcinek'. Jest piąty, oczy pieką, a Ty właśnie liczysz, czy opłaca się jeszcze spać, skoro budzik zadzwoni za trzy godziny.",
     "remember": "Wyłącz autoodtwarzanie kolejnego odcinka w ustawieniach.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/044.png"
   },
   {
     "id": 45,
     "name": "🌋 Smerf Wulkan Entuzjazmu",
-    "description": "Zakochałaś się w nowym pomyśle tak bardzo, że chcesz go zrobić natychmiast, zanim ktoś zdąży powiedzieć 'przemyśl to'.",
+    "description": "Zakochałaś się w nowym pomyśle w 3 sekundy i już chcesz go wdrożyć, zanim głos rozsądku zdąży się w ogóle ubrać i wyjść z pokoju.",
     "remember": "Zapisz plan w trzech punktach i zrób pierwszy mały krok.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/045.png"
   },
   {
     "id": 46,
     "name": "📁 Smerf Gdzie Ten Plik",
-    "description": "Twój pulpit wygląda jak eksplozja notatek: 'nowy_final', 'nowy_final_2', 'na_pewno_ten'. Ale jakoś zawsze znajdujesz to, czego szukasz.",
+    "description": "Twój pulpit to muzeum sztuki współczesnej: 'final', 'final_v2', 'ten_na_serio_ostateczny'. Inni płaczą, patrząc na ten chaos, ale Ty jakimś cudem zawsze trafiasz!",
     "remember": "Wrzucaj wszystko do jednego folderu 'Pulpit-miesiąc' raz na jakiś czas.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/046.png"
   },
   {
     "id": 47,
     "name": "🦎 Smerf Kameleon",
-    "description": "Tak dobrze dopasowujesz się do innych ludzi, że wieczorem nie pamiętasz już, na co Ty sama miałaś ochotę.",
+    "description": "W ciągu dnia dopasowałaś się do tylu osób i sytuacji, że wieczorem patrzysz w lustro i próbujesz sobie przypomnieć, jak brzmią Twoje własne plany.",
     "remember": "Zrób dziś jedną rzecz wyłącznie dla siebie, nawet najmniejszą.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/047.png"
   },
   {
     "id": 48,
     "name": "🧹 Smerf Turbo Sprzątacz",
-    "description": "Goście mają być za 15 minut? Właśnie wtedy odkrywasz w sobie nadludzką moc i w sekundę chowasz wszystko, co nie powinno być na widoku.",
+    "description": "Goście za 15 minut? Właśnie uruchamiasz supermoc 'upchnij wszystko do jednej szafy i zamknij ją kolanem'. Mieszkanie lśni jak nowe!",
     "remember": "Złota zasada: 'pudełko wstydu' do szafy na później i uśmiech!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/048.png"
   },
   {
     "id": 49,
     "name": "🧠 Smerf Zapomnianacz",
-    "description": "Pamiętałaś o 'tym' cały miesiąc… aż do tego jednego dnia, kiedy wypadło Ci całkowicie z głowy.",
+    "description": "Pamiętałaś o tej rzeczy przez cały miesiąc, codziennie rano i wieczorem. W dniu finału Twój mózg uprzejmie uznał, że to już nieaktualne.",
     "remember": "Dodawaj powiadomienie w kalendarzu dzień wcześniej i w sam dzień.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/049.png"
   },
   {
     "id": 50,
     "name": "☕ Smerf Kolekcjoner Kubków",
-    "description": "Na Twoim biurku stoi już mała galeria kubków: po wodzie, po herbacie, po zimnej kawie i ten 'na wszelki wypadek'.",
+    "description": "Twoje biurko to już oficjalna galeria sztuki ceramicznej: kubek po wodzie, po herbacie, po zimnej kawie i ten rezerwowy 'na wszelki wypadek'.",
     "remember": "Zanieś wszystkie do kuchni za jednym kursem, włączając ulubioną piosenkę.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/050.png"
   },
   {
     "id": 51,
     "name": "🛍️ Smerf Zwrotów Nie Przyjmujemy",
-    "description": "Kupiłaś w sklepie 3 pary spodni, 4 bluzki, marynarkę i 2 pary butów oczywiście niczego wcześniej nie mierząc - zmierzysz w domu i zwrócisz. Nie zwrócisz, mimo że ciagle masz nadzieję.",
+    "description": "Wzięłaś pół sklepu bez mierzenia, bo 'zmierzę w domu i oddam'. Obie dobrze wiemy, że te metki będą tam wisieć jeszcze za pół roku, a Ty będziesz żyła nadzieją.",
     "remember": "Nie kupuj nic bez mierzenia albo ustaw sobie limit kwotowy w sklepie z ubraniami.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/051.png"
   },
   {
     "id": 52,
     "name": "🍔 Smerf Głód NAGLE",
-    "description": "Przez pół dnia nie czułaś głodu, aż w jednej sekundzie zrobiłaś się tak głodna, że świat stał się wrogi.",
+    "description": "Przez pół dnia zero sygnałów z żołądka, a potem w ułamku sekundy: 'DAJCIE JEDZENIE TERAZ, BO ŚWIAT ZAWIRUJE!'.",
     "remember": "Miej w torebce awaryjny batonik albo orzechy na czarną godzinę.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/052.png"
   },
   {
     "id": 53,
     "name": "✍️ Smerf Pisarz",
-    "description": "Potrafisz na zawołanie wygłosić 30 minutowy naukowy wykład na dany temat, ale napisanie 3 zdań na te temat na kartce zajmuje Ci 3 godziny.",
+    "description": "Na głos wygłosisz 30-minutowy wykład bez zająknięcia. Przed pustą kartką i długopisem walczysz o trzy zdania jakby to była rozprawa doktorska.",
     "remember": "Dyktuj do telefonu, a potem tylko poprawiaj.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/053.png"
   },
   {
     "id": 54,
     "name": "📻 Smerf Głośna Cisza",
-    "description": "Nawet gdy w pokoju panuje cisza, w Twojej głowie gra radio, lecą napisy końcowe i toczy się dyskusja z samą sobą.",
+    "description": "W pokoju absolutna cisza, ale w Twojej głowie gra radio, lecą reklamy i trwa debata polityczna z samą sobą.",
     "remember": "Biały szum albo spokojna muzyka instrumentalna często pomagają wyciszyć tło.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/054.png"
   },
   {
     "id": 55,
     "name": "🏷️ Smerf Łowca Promocji",
-    "description": "Nie potrzebujesz tej rzeczy, ale jest przeceniona o 40%, więc Twój mózg uważa, że to absolutna okazja życia.",
+    "description": "Absolutnie tego nie potrzebujesz, ale jest minus 40%! Matematyka Twojego mózgu jest prosta: właśnie 'zaoszczędziłaś' pieniądze!",
     "remember": "Przelicz cenę na 'czy bym to kupiła w normalnej cenie?'.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/055.png"
   },
   {
     "id": 56,
     "name": "⏰ Smerf Dwa Zegary",
-    "description": "Na każdym urządzeniu masz inną godzinę 'dla bezpieczeństwa', a i tak wiesz dokładnie, ile minut możesz jeszcze się spóźnić.",
+    "description": "Każdy zegar w domu przyspieszony o inną liczbę minut 'dla bezpieczeństwa'. Szkoda, że pamiętasz dokładny wzór przeliczeniowy dla każdego z nich.",
     "remember": "Zostaw jeden prawdziwy zegar i ustaw przypomnienie na 'Wyjdź teraz!'.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/056.png"
   },
   {
     "id": 57,
     "name": "❤️ Smerf Czułe Serce",
-    "description": "Wzruszasz się na filmiku ze smutną owieczką i Jezusem, a niesprawiedliwość wobec innych potrafi zepsuć Ci humor na cały dzień.",
+    "description": "Jeden filmik ze smutnym zwierzakiem potrafi Cię rozłożyć na łopatki emocjonalnie na całe popołudnie. Masz za wielkie serce jak na ten internet!",
     "remember": "Twoja empatia jest piękna — pamiętaj, żeby zostawić trochę czułości też dla siebie.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/057.png"
   },
   {
     "id": 58,
     "name": "🤷 Smerf Niezdecydowany",
-    "description": "Przez 20 minut wybierasz, co zjeść albo jaki film obejrzeć, aż w końcu jest za późno i wybierasz to samo co zawsze.",
+    "description": "20 minut profesjonalnych negocjacji ze sobą, co zjeść albo co obejrzeć. Werdykt końcowy: dokładnie to samo, co wczoraj.",
     "remember": "Rzuć monetą! Jeśli wynik Ci nie pasuje, od razu wiesz, co naprawdę chcesz.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/058.png"
   },
   {
     "id": 59,
     "name": "🧀 Smerf Szybki Obiad",
-    "description": "Planowałaś zdrowe gotowanie z trzech składników. Skończyło się na wyjadaniu żółtego sera prostu z opakowania.",
+    "description": "Miała być kulinarna uczta z trzech składników. Skończyło się na zjedzeniu plastra żółtego sera na stojąco prosto z opakowania. Szef kuchni płacze z dumy!",
     "remember": "Najważniejsze, że coś zjadłaś! Perfekcyjne posiłki poczekają.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/059.png"
   },
   {
     "id": 60,
     "name": "🦵 Smerf Wędrująca Noga",
-    "description": "Siedzisz w miejscu, ale Twoja noga macha się w tempie 140 uderzeń na minutę, a palce klikają długopisem.",
+    "description": "Ciało siedzi grzecznie przy biurku, ale noga pod stołem właśnie wyrabia normę 140 uderzeń na minutę i zasila małe miasteczko.",
     "remember": "Mały gniotek albo pierścionek antystresowy pomaga rozładować napięcie.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/060.png"
   },
   {
     "id": 61,
     "name": "🔒 Smerf Zapomniane Hasło",
-    "description": "Wpisujesz trzy ulubione kombinacje, żadna nie działa, więc klikasz 'Nie pamiętam hasła'… a system mówi, że nowe nie może być takie samo jak stare.",
+    "description": "Trzy ulubione hasła odrzucone. Klikasz 'Nie pamiętam', wpisujesz nowe i system złośliwie odpowiada: 'Nowe hasło nie może być takie samo jak stare'. Klasyk!",
     "remember": "Menedżer haseł oszczędza godziny życia i mnóstwo frustracji.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/061.png"
   },
   {
     "id": 62,
     "name": "🛌 Smerf Nocne Plany",
-    "description": "Leżysz w łóżku i właśnie zaplanowałaś nowe życie, treningi 5 razy w tygodniu i naukę nowego języka. Od jutra!",
+    "description": "W łóżku o 23:30 jesteś najlepszą wersją siebie: od jutra 5 treningów w tygodniu, dieta, medytacja i nauka nowego języka. Do zobaczenia rano!",
     "remember": "Wybierz tylko jeden malutki nawyk na rano — bez rewolucji.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/062.png"
   },
   {
     "id": 63,
     "name": "😴 Smerf Krótka Drzemka",
-    "description": "Położyłaś się na '15 minut regeneracji', a wstałaś po dwóch godzinach bez pojęcia, jaki jest dzień tygodnia.",
+    "description": "Miała być szybka, 15-minutowa drzemka regeneracyjna. Budzisz się po dwóch godzinach z lekką amnezją i pytaniem: 'Który mamy rok?'.",
     "remember": "Na szybką drzemkę ustaw dwa budziki — jeden w drugim końcu pokoju.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/063.png"
   },
   {
     "id": 64,
     "name": "🔧 Smerf Złota Rączka",
-    "description": "Nie ma instrukcji, ale jesteś pewna, że skręcisz tę szafkę sama w 10 minut. Na końcu zostają tylko dwie tajemnicze śrubki.",
+    "description": "Instrukcja jest dla słabych! Szafka skręcona w rekordowym czasie, lekko się chwieje i zostały tylko dwie tajemnicze śrubki 'na zapas'.",
     "remember": "Nie martw się - koleżanka po Tobie poprawi ;)",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/064.png"
   },
   {
     "id": 65,
     "name": "😬 Smerf Podskórny Stres",
-    "description": "Niby nic złego się nie dzieje, ale Twoje ramiona od trzech godzin są podciągnięte aż do samych uszu.",
+    "description": "Niby spokojny dzień, ale Twoje ramiona od trzech godzin robią za nauszniki. Sprawdź teraz – właśnie je opuściłaś, prawda?",
     "remember": "Opuść teraz ramiona, rozluźnij szczękę i weź jeden długi wydech.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/065.png"
   },
   {
     "id": 66,
     "name": "🎭 Smerf Mistrz Improwizacji",
-    "description": "Nie przygotowałaś się idealnie, ale wychodzisz i mówisz tak pewnie, że wszyscy są przekonani, że planowałaś to od tygodni.",
+    "description": "Przygotowanie było symboliczne, ale wchodzisz z takim luzem i pewnością siebie, że wszyscy są pewni, że ćwiczyłaś to wystąpienie od miesiąca.",
     "remember": "Twój refleks i kreatywność to naprawdę rzadki talent.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/066.png"
   },
   {
     "id": 67,
     "name": "🛒 Smerf Zapomniany Koszyk",
-    "description": "Dodałaś pięć rzeczy do koszyka w sklepie internetowym, nacieszyłaś się nimi przez 10 minut… i zamknęłaś stronę. Dobra robota!",
+    "description": "Wrzuciłaś pięć świetnych rzeczy do koszyka, nacieszyłaś się zakupami przez 10 minut i zamknęłaś kartę. Darmowa dopamina, zero wydatków!",
     "remember": "To świetny sposób na dopaminę bez wydawania pieniędzy.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/067.png"
   },
   {
     "id": 68,
     "name": "↩️ Smerf Powrót do Tematu",
-    "description": "Rozmowa skończyła się dwadzieścia minut temu, ale właśnie przypomniało Ci się coś bardzo ważnego i musisz do tego wrócić.",
+    "description": "Rozmowa umarła 20 minut temu, ale w Twojej głowie właśnie dojrzał genialny argument, więc z uśmiechem wkraczasz z tekstem 'A propos tego sprzed chwili...'.",
     "remember": "Powiedz 'a propos tego sprzed chwili' — wszyscy już są przyzwyczajeni.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/068.png"
   },
   {
     "id": 69,
     "name": "🌫️ Smerf Mgła Poranna",
-    "description": "Pierwszą godzinę po przebudzeniu działasz na autopilocie i mówisz w zwolnionym tempie. Nie zadawaj trudnych pytań przed kawą.",
+    "description": "Przez pierwszą godzinę po przebudzeniu system ładuje pliki podstawowe. Nie zadawaj trudnych pytań przed kawą, bo usłyszysz tylko ciszę.",
     "remember": "Światło dzienne przez 5 minut rano pomaga szybciej się obudzić.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/069.png"
   },
   {
     "id": 70,
     "name": "📓 Smerf Tęczowy Notatnik",
-    "description": "Kupiłaś piękny nowy kalendarz, żeby wreszcie wszystko ogarniać. Szkoda tylko pisać w środku, żeby go nie pobrudzić.",
+    "description": "Kupiłaś najpiękniejszy kalendarz na świecie, żeby wreszcie ogarnąć życie. Teraz leży nietknięty, bo za bardzo szkoda go 'zepsuć' własnym pismem.",
     "remember": "Zrób na pierwszej stronie małą bazgrołkę — od razu zniknie presja.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/070.png"
   },
   {
     "id": 71,
     "name": "✨ Smerf Szukacz Sensu",
-    "description": "Jeśli coś Cię ciekawi, zrobisz to na 200%. Jeśli jest nudne, mózg odmawia współpracy i wyłącza zasilanie.",
+    "description": "Jeśli temat Cię jara – zrobisz to na 200% w nocy. Jeśli jest nudny – Twój mózg po prostu wyciąga wtyczkę z gniazdka i idzie do domu.",
     "remember": "Dodaj element zabawy, muzyki albo wyścigu z zegarkiem do nudnych zadań.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/071.png"
   },
   {
     "id": 72,
     "name": "⏰ Smerf Cichy Alarm",
-    "description": "Ustawiłaś 6 budzików co 5 minut, a i tak wstałaś dopiero wtedy, gdy okazało się, że naprawdę zaraz się spóźnisz.",
+    "description": "Sześć budzików ustawionych co 5 minut? To tylko tło muzyczne. Wstajesz dopiero na dźwięk alarmu 'O rany, zaraz się spóźnię!'.",
     "remember": "Zostaw telefon dalej od łóżka, żeby trzeba było wstać i go wyłączyć.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/072.png"
   },
   {
     "id": 73,
     "name": "💌 Smerf Dobra Wiadomość",
-    "description": "Jedno miłe zdanie od kogoś potrafi Cię dziś unieść trzy centymetry nad ziemią na cały dzień.",
+    "description": "Jedno ciepłe zdanie od kogoś potrafi zasilić Twój dobry humor aż do końca tygodnia – lepiej niż podwójne espresso.",
     "remember": "Zapisz ten komplement w notatce na gorsze dni.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/073.png"
   },
   {
     "id": 74,
     "name": "👂 Smerf Gdzie Ten Dźwięk",
-    "description": "Słyszysz ciche brzęczenie ładowarki albo tykanie zegarka z drugiego pokoju i nie zaśniesz, dopóki nie znajdziesz źródła.",
+    "description": "Wykrywasz mikroskopijne bzyczenie ładowarki z drugiego końca mieszkania i ogłaszasz stan wyjątkowy, dopóki winowajca nie zniknie.",
     "remember": "Zatyczki do uszu na noc potrafią uratować cały sen.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/074.png"
   },
   {
     "id": 75,
     "name": "👟 Smerf Szybka Zmiana Planów",
-    "description": "Miałaś zostać w domu w piżamie, ale ktoś rzucił 'chodź na spacer za 10 minut' i już wiążesz buty.",
+    "description": "Miał być wieczór w piżamie i kocu. Padło 'chodź na spacer za 10 minut' i zanim skończyli zdanie, już wiązałaś buty.",
     "remember": "Spontaniczność dodaje życiu smaku — tylko pamiętaj o kluczach!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/075.png"
   },
   {
     "id": 76,
     "name": "📞 Smerf Niespodziewany Gość",
-    "description": "Ktoś właśnie dzwoni bez uprzedzenia. Patrzysz na telefon jak na zagadkę z kosmosu i czekasz, aż przestanie dzwonić.",
+    "description": "Ktoś dzwoni bez wcześniejszego umówienia się SMS-em. Patrzysz na telefon z lekkim zdumieniem i czekasz, aż przestanie wibrować.",
     "remember": "Możesz odpisać krótkim SMS-em 'Napiszesz, o co chodzi?'. To też okej.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/076.png"
   },
   {
     "id": 77,
     "name": "🖊️ Smerf Kolekcja Długopisów",
-    "description": "Masz dwadzieścia długopisów, ale oczywiście piszesz wyłącznie tym jednym ulubionym, który pisze 'najlepiej' (wiadmo z Millenium) ;)",
+    "description": "Dwadzieścia długopisów w szufladzie, ale tylko jeden 'godny' z Millennium pisze jak marzenie. Gdy się wypisze, zostaje tylko napad na bank.",
     "remember": "Kup zapas wkładów do tego ulubionego — zero stresu, gdy się skończy. Albo obrabuj bank :D",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/077.png"
   },
   {
     "id": 78,
     "name": "⏸️ Smerf Zatrzymany Czas",
-    "description": "Usiadłaś 'na chwilę' odpocząć, a za oknem właśnie zrobiło się ciemno. Czas znowu gdzieś przepadł.",
+    "description": "Usiadłaś 'na pięć minut' odetchnąć. Mrugnęłaś, a za oknem już noc i ptaki poszły spać. Znowu ktoś ukradł kawałek popołudnia!",
     "remember": "Zostawiaj światło lub przypomnienie w telefonie na koniec popołudnia.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/078.png"
   },
   {
     "id": 79,
     "name": "🏃 Smerf Podwójny Krok",
-    "description": "Robisz trzy rzeczy naraz w kuchni: mieszasz sos, rozpakowujesz zakupy i tańczysz do refrenu z radia.",
+    "description": "Kuchenny multitasking: mieszasz sos, rozpakowujesz zakupy i właśnie dajesz koncert do refrenu z radia. Oby tylko nic się nie przypaliło!",
     "remember": "Uważaj tylko na kuchenkę — ustaw minutnik na wszystko, co się gotuje.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/079.png"
   },
   {
     "id": 80,
     "name": "📖 Smerf Zapomniany Paragraf",
-    "description": "Czytasz tę samą stronę artykułu już trzeci raz, bo oczy przesuwają się po literach, ale głowa myśli o obiedzie.",
+    "description": "Czytasz ten sam akapit już czwarty raz. Oczy grzecznie skanują literki, ale głowa właśnie projektuje jutrzejszy obiad.",
     "remember": "Zrób sobie 2 minuty przerwy albo posłuchaj artykułu w wersji audio.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/080.png"
   },
   {
     "id": 81,
     "name": "☁️ Smerf Chmura Myśli",
-    "description": "W Twojej głowie krążą miękkie, rozproszone myśli i nic nie chce się ułożyć w prostą linię. Czas na reset.",
+    "description": "W głowie miękka chmura losowych myśli i żadna nie chce ustawić się w szeregu. Czas na spokojny reset bez ciśnienia.",
     "remember": "Wypisz wszystko na zwykłej kartce, żeby odciążyć pamięć.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/081.png"
   },
   {
     "id": 82,
     "name": "🐾 Smerf Mały Krok",
-    "description": "Dziś nie trzeba zdobywać szczytów. Wystarczy, że wstałaś, umyłaś zęby i zrobiłaś jedną małą rzecz.",
+    "description": "Dziś nie zdobywamy Everestu. Wstałaś, umyłaś zęby i przeżyłaś poranek? Oficjalnie ogłaszamy dzisiejszy dzień udanym!",
     "remember": "Każdy mały krok naprawdę się liczy. Jesteś super!",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/082.png"
   },
   {
     "id": 83,
     "name": "📚 Smerf Zapalony Tłumacz",
-    "description": "Gdy ktoś poruszy Twój ulubiony temat, zamieniasz się w chodzącą encyklopedię z energią na trzy godziny opowiadania.",
+    "description": "Ktoś tylko zahaczył o Twój ulubiony temat i właśnie włączyła się chodząca encyklopedia z baterią na trzy godziny wykładu.",
     "remember": "Twoja pasja jest zaraźliwa — dziel się nią bez skrępowania.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/083.png"
   },
   {
     "id": 84,
     "name": "❓ Smerf Brakujące Słowo",
-    "description": "Znasz dokładnie definicję, kolor i rozmiar tej rzeczy, ale jej nazwa właśnie wyparowała. Mówisz 'no ten… dzyndzel!'.",
+    "description": "Znasz historię, kolor i kształt tej rzeczy, ale jej nazwa wyparowała. Ratujesz się niezawodnym: 'no wiesz… ten… dzyndzel!'.",
     "remember": "Opisuj na około — bliscy i tak zawsze wiedzą, o co chodzi.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/084.png"
   },
   {
     "id": 85,
     "name": "🧘 Smerf Szybki Reset",
-    "description": "Po intensywnym dniu potrzebujesz 20 minut w totalnej ciszy bez mówienia do kogokolwiek, żeby wrócić do siebie.",
+    "description": "Po całym dniu potrzebujesz dokładnie 20 minut absolutnej ciszy i braku kontaktu wzrokowego, żeby system znowu zaskoczył.",
     "remember": "Poinformuj domowników o 'strefie buforowej' po powrocie do domu.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/085.png"
   },
   {
     "id": 86,
     "name": "🍫 Smerf Słodyczowy Ratunek",
-    "description": "Mózg głośno domaga się czegoś małego i dobrego, żeby wreszcie zacząć współpracować.",
+    "description": "Twój mózg ogłosił strajk i żąda jednej małej, słodkiej łapówki, zanim wróci do wykonywania poleceń.",
     "remember": "Mała kostka czekolady i szklanka wody — duet idealny.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/086.png"
   },
   {
     "id": 87,
     "name": "🔍 Smerf Ciekawski Świat",
-    "description": "Zauważasz szczegóły, obok których inni przechodzą obojętnie — wzór na liściu, śmieszny napis i kształt chmury.",
+    "description": "Inni patrzą prosto przed siebie, a Ty właśnie wyłapałaś śmieszny napis, idealny kształt chmury i wzór na liściu. Świat jest dzięki temu ciekawszy!",
     "remember": "To Twoja niezwykła wrażliwość sprawia, że świat jest ciekawszy.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/087.png"
   },
   {
     "id": 88,
     "name": "🔋 Smerf Zaskakująca Energia",
-    "description": "Spałaś w nocy 2 godziny, ale nagle dostajesz nie wiadomo skąd świetny humor i chęć do działania.",
+    "description": "Spałaś dwie godziny, a mimo to tryskasz energią i humorem, jakbyś właśnie wróciła z urlopu. Nauka jeszcze nie zbadała tego zjawiska.",
     "remember": "Wykorzystaj to mądrze, ale wieczorem odpocznij wcześniej.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/088.png"
   },
   {
     "id": 89,
     "name": "🛋️ Smerf Przytulny Kokon",
-    "description": "Dziś najlepszy plan na świat to ciepły koc, wygodne dresy i zero presji, że musisz być produktywna.",
+    "description": "Najlepszy plan na dziś: koc, wygodne dresy i oficjalne zwolnienie z bycia produktywną. Odpoczynek to też ważne zadanie!",
     "remember": "Odpoczynek to nie lenistwo — to ładowanie baterii na kolejne dni.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/089.png"
   },
   {
     "id": 90,
     "name": "🌀 Smerf Złoty Chaos",
-    "description": "Może i wszystko wokół jest lekko pomieszane, ale w środku masz ogromną kreatywność, ciepło i swój wyjątkowy styl.",
+    "description": "Wokół może być lekki chaos, ale w środku masz tonę kreatywności, ciepła i swój niepowtarzalny styl. I tak właśnie ma być!",
     "remember": "Bądź dziś dla siebie tak samo wyrozumiała jak dla najlepszej przyjaciółki.",
     "image_url": "https://olka4224-ctrl.github.io/smerf-adhd/assets/090.png"
   }
