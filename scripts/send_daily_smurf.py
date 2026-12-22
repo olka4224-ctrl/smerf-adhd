@@ -52,10 +52,12 @@ def main():
         encoding="utf-8",
     )
 
-    title = chosen.get("name", f"Smerf #{chosen_id}")
+    smurf_name = chosen.get("name", f"Smerf #{chosen_id}")
+    title = f"💙Twój Smerf: {smurf_name}"
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
-    icon_url = f"{BASE_URL}/assets/000.png"
+    icon_url = chosen.get("image_url") or f"{BASE_URL}/assets/000.png"
+
 
 
     req = urllib.request.Request(
@@ -66,7 +68,8 @@ def main():
             "Title": title.encode("utf-8"),
             "Click": url,
             "Icon": icon_url,
-            "Tags": "blue_heart",
+            "Actions": f"view, Otwórz Smerfa, {url}".encode("utf-8"),
+
         },
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
