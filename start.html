@@ -1,167 +1,231 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Twój Codzienny Smerf • Pod choinkę • Edycja ADHD</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twój Codzienny Smerf • Prezent pod choinkę</title>
   <style>
+    :root {
+      --bg: #eef5fb;
+      --card: #ffffff;
+      --text: #162230;
+      --muted: #526477;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #dce7f2;
+      --pine: #1e6b56;
+      --pine-dark: #155241;
+      --gold: #d4a64a;
+      --gold-soft: #fdf6e6;
+      --gold-border: #ead29b;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255, 215, 128, 0.25), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(180, 230, 255, 0.22), transparent 45%),
-        linear-gradient(165deg, #102a54 0%, #1d4e89 55%, #2b7a9b 100%);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      color: #102a43;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       position: relative;
       overflow-x: hidden;
     }
-    .snow {
+
+    /* Powtarzalne tło z drobnych, wyblakłych białych śnieżynek, gwiazdek i konturów grzybków */
+    .smurf-bg-pattern {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.85) 50%, transparent 51%),
-        radial-gradient(3px 3px at 34% 62%, rgba(255,255,255,0.65) 50%, transparent 51%),
-        radial-gradient(2px 2px at 58% 28%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(3px 3px at 78% 74%, rgba(255,255,255,0.6) 50%, transparent 51%),
-        radial-gradient(2px 2px at 91% 38%, rgba(255,255,255,0.75) 50%, transparent 51%);
-      background-size: 260px 260px;
-      opacity: 0.75;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14v16M14 22h16M16.5 16.5l11 11M27.5 16.5l-11 11'/%3E%3Cpath d='M86 24c0-7 14-7 14 0 0 4-4 6-7 6s-7-2-7-6zM93 30v7' fill='%23ffffff' fill-opacity='0.35'/%3E%3Cpath d='M24 84l7 13H17zM24 91l8 14H16zM24 105v4'/%3E%3Cpath d='M84 82l2.5 5.5L92 90l-5.5 2.5L84 98l-2.5-5.5L76 90l5.5-2.5z' fill='%23ffffff' fill-opacity='0.6' stroke='none'/%3E%3Ccircle cx='56' cy='54' r='2.5' fill='%23ffffff' fill-opacity='0.7' stroke='none'/%3E%3Ccircle cx='106' cy='58' r='2' fill='%23ffffff' fill-opacity='0.6' stroke='none'/%3E%3Ccircle cx='48' cy='104' r='1.8' fill='%23ffffff' fill-opacity='0.6' stroke='none'/%3E%3Cpath d='M58 14v8M54 18h8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
     }
+
     .card {
       position: relative;
       z-index: 1;
-      background: #fffdf9;
-      max-width: 420px;
       width: 100%;
-      border-radius: 26px;
-      padding: 28px 24px;
-      text-align: center;
-      border: 2px solid #e6c675;
-      box-shadow: 0 20px 45px rgba(8, 22, 46, 0.38);
+      max-width: 440px;
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 16px 38px rgba(22, 34, 48, 0.09),
+        0 0 0 4px rgba(255, 255, 255, 0.65);
     }
-    .badge {
-      display: inline-block;
-      background: #fff1d6;
-      color: #165b4c;
-      border: 1px solid #f0c97a;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 14px;
+
+    .hero {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #dcebf7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
-    .hero-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 16px;
-    }
-    .hero-img {
+
+    .hero img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 22px;
-      border: 3px solid #e6c675;
-      box-shadow: 0 10px 22px rgba(16, 42, 67, 0.2);
+      display: block;
     }
-    .ribbon {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #165b4c;
-      color: #fffdf9;
-      font-size: 0.72rem;
+
+    .content {
+      padding: 22px 22px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
+      color: var(--pine);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
       border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(22, 91, 76, 0.3);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
     }
+
     h1 {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
-      color: #133c6e;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 10px;
     }
-    p {
-      font-size: 0.95rem;
+
+    p.lead {
+      font-size: 15px;
       line-height: 1.55;
-      color: #486581;
-      margin-bottom: 20px;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
+
+    .intro-box {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2f7fc;
+      border-left: 3px solid var(--gold);
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .intro-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      margin-bottom: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .step-btn {
       display: block;
       width: 100%;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 13px 16px;
       border-radius: 14px;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-    .step-btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, #1f7a68 0%, #145347 100%);
-      color: #fffdf9;
-      box-shadow: 0 6px 14px rgba(20, 83, 71, 0.25);
-    }
-    .btn-secondary {
-      background: #e9f4ff;
-      color: #133c6e;
-      border: 1.5px solid #9ec5ea;
-    }
-    .btn-spotlight {
-      background: linear-gradient(135deg, #1b6ca8 0%, #0f4c81 100%);
-      color: #fff9e6;
-      border: 2px solid #f0c97a;
-      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.35), 0 0 0 3px rgba(240, 201, 122, 0.25);
       font-weight: 700;
-      letter-spacing: 0.01em;
-      margin-bottom: 0;
+      font-size: 14.5px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
+
+    .step-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Krok 1: zielony choinkowy */
+    .btn-pine {
+      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(21, 82, 65, 0.22);
+    }
+
+    /* Krok 2: spójny błękit jak na smerf_beata.html */
+    .btn-secondary {
+      background: #e8f0fe;
+      color: var(--accent);
+      border: 1px solid #c7dbfc;
+    }
+    .btn-secondary:hover {
+      background: #dce8fd;
+      border-color: var(--accent);
+    }
+
+    /* Główny przycisk: błękit z delikatną złotą obwódką */
+    .btn-spotlight {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      margin-top: 2px;
+    }
+    .btn-spotlight:hover {
+      background: var(--accent-hover);
+    }
+
     .hint {
-      font-size: 0.8rem;
-      color: #627d98;
+      font-size: 12.5px;
+      color: #6b7d8f;
       margin-top: 14px;
       line-height: 1.45;
     }
   </style>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
+  <div class="smurf-bg-pattern" aria-hidden="true"></div>
+
   <main class="card">
-    <div class="badge">🎄 Wesołych Świąt!</div>
-    <div class="hero-wrap">
-      <img src="assets/start.png" alt="Twój Smerf" class="hero-img">
-      <span class="ribbon">codziennie rano</span>
+    <div class="hero">
+      <img src="assets/start.png" alt="Twój Codzienny Smerf — edycja świąteczna" />
     </div>
-    <h1>Twój Codzienny Smerf</h1>
-    <h2>Edycja ADHD</h2>
-    <p>Ten mały Smerf będzie wpadał do Ciebie codziennie rano, w drodze do pracy, na dobry początek dnia. <br> Zrób dwa szybkie kroki (zapewne zaraz wykonam je za Ciebie 😉):</p>
 
-    <a href="https://apps.apple.com/pl/app/ntfy/id1625396347" class="step-btn btn-primary" target="_blank" rel="noopener">
-      1. Pobierz aplikację
-    </a>
+    <div class="content">
+      <span class="badge">🎄 Jakim Smerfem dziś jesteś? • Edycja ADHD</span>
+      <h1>Wesołych Świąt!</h1>
+      <p class="lead">
+        Skoro pluszowy Smerf 💙🧸 zaprowadził Cię aż tutaj, to znaczy, że od teraz każdą drogę do pracy zaczniesz od małego uśmiechu 😉
+      </p>
 
-    <a href="ntfy://ntfy.sh/smerf_beata-94827" class="step-btn btn-secondary">
-      2. Potwierdź, że chcesz otrzymywać Smerfy
-    </a>
+<div class="intro-box">
+  <div class="intro-label">JAK TO DZIAŁA?</div>
+  Codziennie rano dostaniesz powiadomienie: <strong class="notif-highlight">„Jakim Smerfem dziś jesteś?”</strong>. Wystarczy kliknąć, żeby odkryć swój nastrój dnia 🎭 (i małą wskazówkę przetrwania 💡).
+</div>
 
-    <a href="smerf_beata.html" class="step-btn btn-spotlight">
-      ✨ Zobacz dzisiejszego Smerfa! →
-    </a>
+      <div class="actions">
+        <a href="https://apps.apple.com/pl/app/ntfy/id1625396347" class="step-btn btn-pine" target="_blank" rel="noopener">
+          1. Pobierz aplikację
+        </a>
 
-    <div class="hint">
-      W aplikacji <strong>ntfy</strong> kliknij <strong>Subscribe</strong> i włącz powiadomienia.
+        <a href="ntfy://ntfy.sh/smerf_beata-94827" class="step-btn btn-secondary">
+          2. Potwierdź, że chcesz otrzymywać Smerfy💙
+        </a>
+
+        <a href="smerf_beata.html" class="step-btn btn-spotlight">
+          ✨ Zobacz dzisiejszego Smerfa! →
+        </a>
+      </div>
+
+      <p class="hint">
+        W aplikacji <strong>ntfy</strong> kliknij <strong>Subscribe</strong> i włącz powiadomienia. (Jeśli zrobiłam to już za Ciebie, od razu kliknij ostatni przycisk 😉)
+      </p>
     </div>
   </main>
 </body>
