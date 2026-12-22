@@ -302,6 +302,53 @@
     .pin-confirm:hover {
       background: var(--accent-hover);
     }
+
+    /* Overlay animacji losowania (4 s, bez przycisku Pomiń) */
+    .draw-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(238, 245, 251, 0.94);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .draw-overlay.is-visible { display: flex; opacity: 1; }
+    .draw-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(22, 34, 48, 0.14);
+    }
+    .draw-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      display: block;
+      animation: drawPulse 0.7s ease-in-out infinite alternate;
+    }
+    .draw-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .draw-ticker {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 28px;
+    }
+    @keyframes drawPulse {
+      from { transform: scale(0.96) rotate(-2deg); }
+      to { transform: scale(1.04) rotate(2deg); }
+    }
   </style>
 </head>
 <body>
@@ -356,6 +403,14 @@
         <button id="cancel-pin-btn" type="button" class="pin-cancel">Zamknij</button>
         <button id="confirm-pin-btn" type="button" class="pin-confirm">Zatwierdź</button>
       </div>
+    </div>
+  </div>
+
+  <div id="draw-overlay" class="draw-overlay" aria-hidden="true">
+    <div class="draw-box">
+      <img src="./assets/000.png" alt="" class="draw-avatar" />
+      <div class="draw-label">Losuję dzisiejszego Smerfa…</div>
+      <div id="draw-ticker" class="draw-ticker">🎯 Smerf Hiperfokus</div>
     </div>
   </div>
 
@@ -613,6 +668,37 @@
       });
     }
 
+    function playDrawAnimation(smurfs, finalName, durationMs = 4000) {
+      const overlay = document.getElementById("draw-overlay");
+      const ticker = document.getElementById("draw-ticker");
+      if (!overlay || !ticker) return;
+
+      const names = smurfs.map((s) => s.name).filter(Boolean);
+      overlay.classList.add("is-visible");
+      overlay.setAttribute("aria-hidden", "false");
+
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearInterval(interval);
+        clearTimeout(timer);
+        overlay.classList.remove("is-visible");
+        overlay.setAttribute("aria-hidden", "true");
+      };
+
+      const interval = setInterval(() => {
+        if (names.length) {
+          ticker.textContent = names[Math.floor(Math.random() * names.length)];
+        }
+      }, 140);
+
+      const timer = setTimeout(() => {
+        ticker.textContent = finalName;
+        setTimeout(finish, 300);
+      }, durationMs);
+    }
+
     async function init() {
       bindPinEvents();
 
@@ -653,6 +739,13 @@
         appData.activeId = chosen.id;
         renderSmurf(chosen, state, isBonusUrl);
         renderHistory(state, smurfsById, chosen.id, isBonusUrl ? tsFromUrl : null);
+
+        const name = chosen.name || chosen.title || `Smerf #${chosen.id}`;
+        const seenKey = `smurf_seen_${chosen.id}`;
+        if (idFromUrl && !isBonusUrl && !sessionStorage.getItem(seenKey)) {
+          sessionStorage.setItem(seenKey, "1");
+          playDrawAnimation(smurfs, name, 4000);
+        }
       } catch (err) {
         document.getElementById("smurf-title").textContent = "Nie udało się wczytać Smerfa";
         document.getElementById("smurf-desc").textContent = String(err.message || err);
