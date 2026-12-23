@@ -3,6 +3,7 @@ import json
 import os
 import random
 from pathlib import Path
+import urllib.error
 import urllib.request
 
 BASE_URL = "https://olka4224-ctrl.github.io/smerf-adhd"
@@ -43,7 +44,6 @@ def main():
     state["last_sent_date"] = today
     state["last_id"] = chosen_id
 
-    # 2 linijki przed zapisem state.json:
     history = state.setdefault("history", {})
     history[today] = chosen_id
 
@@ -58,10 +58,12 @@ def main():
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
     icon_url = chosen.get("image_url") or f"{BASE_URL}/assets/000.png"
 
-
+    topic_clean = (NTFY_TOPIC or "").strip()
+    print("topic_len:", len(topic_clean))
+    print("has_whitespace_in_topic:", topic_clean != NTFY_TOPIC)
 
     req = urllib.request.Request(
-        f"https://ntfy.sh/{NTFY_TOPIC}",
+        f"https://ntfy.sh/{topic_clean}",
         data=desc.encode("utf-8"),
         method="POST",
         headers={
@@ -69,11 +71,22 @@ def main():
             "Click": url,
             "Icon": icon_url,
             "Actions": f"view, Otwórz Smerfa, {url}".encode("utf-8"),
-
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        resp.read()
+
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            print("ntfy_status:", resp.status)
+            print("ntfy_body:", body[:500])
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        print("ntfy_http_error:", e.code)
+        print("ntfy_body:", body[:500])
+        raise
+    except Exception as e:
+        print("ntfy_error:", repr(e))
+        raise
 
 
 if __name__ == "__main__":
