@@ -7,7 +7,7 @@ import urllib.error
 import urllib.request
 
 BASE_URL = "https://olka4224-ctrl.github.io/smerf-adhd"
-NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "smerf-beata-adhd")
+BARK_KEYS = os.environ.get("BARK_KEYS", "")
 
 
 def load_json(path: str, default):
@@ -52,39 +52,47 @@ def main():
         encoding="utf-8",
     )
 
+    keys = [k.strip() for k in BARK_KEYS.split(",") if k.strip()]
+    if not keys:
+        raise RuntimeError("Brak kluczy w BARK_KEYS")
+
     smurf_name = chosen.get("name", f"Smerf #{chosen_id}")
     title = f"💙Twój Smerf: {smurf_name}"
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
+    icon_url = f"{BASE_URL}/assets/ikona.png"
 
-    topic_clean = (NTFY_TOPIC or "").strip()
-    print("topic_len:", len(topic_clean))
-    print("has_whitespace_in_topic:", topic_clean != NTFY_TOPIC)
+    for key in keys:
+        payload = json.dumps(
+            {
+                "device_key": key,
+                "title": title,
+                "body": desc,
+                "url": url,
+                "icon": icon_url,
+                "level": "timeSensitive",
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
 
-    req = urllib.request.Request(
-        f"https://ntfy.sh/{topic_clean}",
-        data=desc.encode("utf-8"),
-        method="POST",
-        headers={
-            "Title": title.encode("utf-8"),
-            "Priority": "high",
-            "Click": url,
-        },
-    )
+        req = urllib.request.Request(
+            "https://api.day.app/push",
+            data=payload,
+            method="POST",
+            headers={"Content-Type": "application/json; charset=utf-8"},
+        )
 
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = resp.read().decode("utf-8", errors="replace")
-            print("ntfy_status:", resp.status)
-            print("ntfy_body:", body[:500])
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
-        print("ntfy_http_error:", e.code)
-        print("ntfy_body:", body[:500])
-        raise
-    except Exception as e:
-        print("ntfy_error:", repr(e))
-        raise
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                resp_body = resp.read().decode("utf-8", errors="replace")
+                print(f"bark_key={key[:4]}... status={resp.status} body={resp_body[:500]}")
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            print(f"bark_http_error key={key[:4]}... code={e.code} body={err_body[:500]}")
+            raise
+        except Exception as e:
+            print(f"bark_error key={key[:4]}... err={repr(e)}")
+            raise
 
 
 if __name__ == "__main__":
