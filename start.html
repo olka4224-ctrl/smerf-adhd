@@ -158,27 +158,26 @@
       box-shadow: 0 6px 14px rgba(21, 82, 65, 0.22);
     }
 
-    /* Krok 2: spójny błękit jak na smerf_beata.html */
+    /* Krok 2: złoty, nieklikalny kafelek o wyglądzie przycisku */
     .btn-secondary {
-      background: #e8f0fe;
-      color: var(--accent);
-      border: 1px solid #c7dbfc;
-    }
-    .btn-secondary:hover {
-      background: #dce8fd;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #e7c268 0%, #d4a64a 100%);
+      color: #2b1d04;
+      border: 1px solid #c59638;
+      box-shadow: 0 6px 14px rgba(212, 166, 74, 0.24);
+      cursor: default;
+      pointer-events: none;
     }
 
-    /* Główny przycisk: błękit z delikatną złotą obwódką */
+    /* Główny przycisk: smerfowy błękit ze złotą obwódką */
     .btn-spotlight {
-      background: var(--accent);
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
       color: #ffffff;
       border: 1.5px solid var(--gold);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.26);
       margin-top: 2px;
     }
     .btn-spotlight:hover {
-      background: var(--accent-hover);
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
     }
 
     .hint {
@@ -186,11 +185,6 @@
       color: #6b7d8f;
       margin-top: 14px;
       line-height: 1.45;
-    }
-
-    .hint-list {
-      text-align: left;
-      margin: 6px 0 0 18px;
     }
   </style>
 </head>
@@ -218,8 +212,10 @@
         <a href="https://apps.apple.com/pl/app/bark/id1403753865" class="step-btn btn-pine" target="_blank" rel="noopener">
           1. Pobierz aplikację 
         </a>
+
+        <div class="step-btn btn-secondary" role="note">
           2. Przekaż mi na chwilę swój telefon 💙
-        </a>
+        </div>
 
         <a href="smerf_beata.html" class="step-btn btn-spotlight">
           ✨ Zobacz dzisiejszego Smerfa! →
