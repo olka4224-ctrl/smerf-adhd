@@ -20,18 +20,8 @@ jobs:
 
       - name: Send daily notification
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          APP_URL: ${{ secrets.APP_URL }}
-          NOTIFY_IMAGE_URL: ${{ secrets.NOTIFY_IMAGE_URL }}
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            HOUR=$(TZ="Europe/Warsaw" date +%H)
-            if [ "$HOUR" != "08" ]; then
-              echo "W Polsce jest godzina $HOUR, pomijam."
-              exit 0
-            fi
-          fi
-          python scripts/send_daily_smurf.py
+          BARK_KEYS: ${{ secrets.BARK_KEYS }}
+        run: python scripts/send_daily_smurf.py
 
       - name: Commit updated state.json
         run: |
