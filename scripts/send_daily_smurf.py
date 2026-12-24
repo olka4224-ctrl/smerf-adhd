@@ -56,11 +56,6 @@ def main():
     title = f"💙Twój Smerf: {smurf_name}"
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
-    icon_url = chosen.get("image_url") or f"{BASE_URL}/assets/000.png"
-
-    topic_clean = (NTFY_TOPIC or "").strip()
-    print("topic_len:", len(topic_clean))
-    print("has_whitespace_in_topic:", topic_clean != NTFY_TOPIC)
 
     req = urllib.request.Request(
         f"https://ntfy.sh/{topic_clean}",
@@ -68,10 +63,9 @@ def main():
         method="POST",
         headers={
             "Title": title.encode("utf-8"),
+            "Priority": "high",
             "Click": url,
-            "Icon": icon_url,
-            "Actions": f"view, Otwórz Smerfa, {url}".encode("utf-8"),
-        },
+             },
     )
 
     try:
