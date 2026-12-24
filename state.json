@@ -1,6 +1,10 @@
 {
-  "used_ids": [],
-  "last_sent_date": null,
-  "last_id": null,
-  "history": {}
+  "used_ids": [
+    7
+  ],
+  "last_sent_date": "2026-12-24",
+  "last_id": 7,
+  "history": {
+    "2026-12-24": 7
+  }
 }
