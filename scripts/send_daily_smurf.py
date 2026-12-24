@@ -57,6 +57,10 @@ def main():
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
 
+    topic_clean = (NTFY_TOPIC or "").strip()
+    print("topic_len:", len(topic_clean))
+    print("has_whitespace_in_topic:", topic_clean != NTFY_TOPIC)
+
     req = urllib.request.Request(
         f"https://ntfy.sh/{topic_clean}",
         data=desc.encode("utf-8"),
@@ -65,7 +69,7 @@ def main():
             "Title": title.encode("utf-8"),
             "Priority": "high",
             "Click": url,
-             },
+        },
     )
 
     try:
