@@ -650,7 +650,9 @@
         renderHistory(appData.state, appData.smurfsById, chosen.id, ts);
 
         const bonusName = chosen.name || chosen.title || `Smerf #${chosen.id}`;
-        playDrawAnimation(appData.smurfs, bonusName, 4000);
+        playDrawAnimation(appData.smurfs, bonusName, 4000, () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       }
     }
 
@@ -671,10 +673,13 @@
       });
     }
 
-    function playDrawAnimation(smurfs, finalName, durationMs = 4000) {
+    function playDrawAnimation(smurfs, finalName, durationMs = 4000, onDone = null) {
       const overlay = document.getElementById("draw-overlay");
       const ticker = document.getElementById("draw-ticker");
-      if (!overlay || !ticker) return;
+      if (!overlay || !ticker) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
 
       const names = smurfs.map((s) => s.name).filter(Boolean);
       overlay.classList.add("is-visible");
@@ -688,6 +693,7 @@
         clearTimeout(timer);
         overlay.classList.remove("is-visible");
         overlay.setAttribute("aria-hidden", "true");
+        if (typeof onDone === "function") onDone();
       };
 
       const interval = setInterval(() => {
