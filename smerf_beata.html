@@ -349,6 +349,39 @@
       from { transform: scale(0.96) rotate(-2deg); }
       to { transform: scale(1.04) rotate(2deg); }
     }
+
+    /* Wystrzał gwiazdek po zakończeniu animacji */
+    .star-burst-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .burst-star {
+      position: fixed;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--size, 18px);
+      line-height: 1;
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: starBurst var(--dur, 950ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes starBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--end-scale, 1.15)) rotate(var(--rot, 140deg));
+      }
+    }
   </style>
 </head>
 <body>
@@ -413,6 +446,8 @@
       <div id="draw-ticker" class="draw-ticker">🎯 Smerf Hiperfokus</div>
     </div>
   </div>
+
+  <div id="star-burst-layer" class="star-burst-layer" aria-hidden="true"></div>
 
   <script>
     const FALLBACK_IMAGE = "./assets/000.png";
@@ -651,7 +686,7 @@
 
         const bonusName = chosen.name || chosen.title || `Smerf #${chosen.id}`;
         playDrawAnimation(appData.smurfs, bonusName, 4000, () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
       }
     }
@@ -673,11 +708,56 @@
       });
     }
 
+    function launchSmurfStars() {
+      const layer = document.getElementById("star-burst-layer");
+      if (!layer) return;
+
+      const hero = document.getElementById("smurf-img");
+      const rect = hero ? hero.getBoundingClientRect() : null;
+      const originX = rect && rect.width ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const originY = rect && rect.height ? rect.top + rect.height * 0.45 : window.innerHeight * 0.32;
+
+      const glyphs = ["✦", "✧", "✨", "⭐", "💙"];
+      const colors = ["#2563eb", "#60a5fa", "#f59e0b", "#1d4ed8", "#38bdf8"];
+      const count = 22;
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("span");
+        star.className = "burst-star";
+        const glyph = glyphs[i % glyphs.length];
+        star.textContent = glyph;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const distance = 90 + Math.random() * 150;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 30;
+        const size = 14 + Math.random() * 14;
+        const dur = 750 + Math.random() * 450;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 180);
+
+        star.style.setProperty("--x", `${originX}px`);
+        star.style.setProperty("--y", `${originY}px`);
+        star.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+        star.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+        star.style.setProperty("--size", `${size.toFixed(0)}px`);
+        star.style.setProperty("--dur", `${dur.toFixed(0)}ms`);
+        star.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+        star.style.setProperty("--end-scale", (0.8 + Math.random() * 0.6).toFixed(2));
+        if (glyph === "✦" || glyph === "✧") {
+          star.style.color = colors[i % colors.length];
+        }
+
+        layer.appendChild(star);
+        setTimeout(() => star.remove(), dur + 100);
+      }
+    }
+
     function playDrawAnimation(smurfs, finalName, durationMs = 4000, onDone = null) {
       const overlay = document.getElementById("draw-overlay");
       const ticker = document.getElementById("draw-ticker");
       if (!overlay || !ticker) {
         if (typeof onDone === "function") onDone();
+        launchSmurfStars();
         return;
       }
 
@@ -694,6 +774,7 @@
         overlay.classList.remove("is-visible");
         overlay.setAttribute("aria-hidden", "true");
         if (typeof onDone === "function") onDone();
+        requestAnimationFrame(() => launchSmurfStars());
       };
 
       const interval = setInterval(() => {
