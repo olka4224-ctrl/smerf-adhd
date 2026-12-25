@@ -648,6 +648,9 @@
         appData.activeIsBonus = true;
         renderSmurf(chosen, appData.state, true);
         renderHistory(appData.state, appData.smurfsById, chosen.id, ts);
+
+        const bonusName = chosen.name || chosen.title || `Smerf #${chosen.id}`;
+        playDrawAnimation(appData.smurfs, bonusName, 4000);
       }
     }
 
@@ -705,6 +708,7 @@
       const params = new URLSearchParams(window.location.search);
       const idFromUrl = params.get("id");
       const isBonusUrl = params.get("bonus") === "1";
+      const isFromPush = params.get("from") === "push";
       const tsFromUrl = params.get("ts") ? Number(params.get("ts")) : null;
 
       try {
@@ -741,10 +745,13 @@
         renderHistory(state, smurfsById, chosen.id, isBonusUrl ? tsFromUrl : null);
 
         const name = chosen.name || chosen.title || `Smerf #${chosen.id}`;
-        const seenKey = `smurf_seen_${chosen.id}`;
-        if (idFromUrl && !isBonusUrl && !sessionStorage.getItem(seenKey)) {
-          sessionStorage.setItem(seenKey, "1");
+        const pushSeenKey = `smurf_push_seen_${chosen.id}`;
+        if (isFromPush && !isBonusUrl && !sessionStorage.getItem(pushSeenKey)) {
+          sessionStorage.setItem(pushSeenKey, "1");
           playDrawAnimation(smurfs, name, 4000);
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete("from");
+          window.history.replaceState({}, "", cleanUrl.toString());
         }
       } catch (err) {
         document.getElementById("smurf-title").textContent = "Nie udało się wczytać Smerfa";
