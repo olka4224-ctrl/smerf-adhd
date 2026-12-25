@@ -57,10 +57,11 @@ def main():
         raise RuntimeError("Brak kluczy w BARK_KEYS")
 
     smurf_name = chosen.get("name", f"Smerf #{chosen_id}")
-    title = f"💙Twój Smerf: {smurf_name}"
+    title = "💙Jakim Smerfem dziś jesteś?"
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}"
-    icon_url = f"{BASE_URL}/assets/ikona.png"
+    icon_url = chosen.get("image_url") or f"{BASE_URL}/assets/{chosen_id:03d}.png"
+
 
     for key in keys:
         payload = json.dumps(
