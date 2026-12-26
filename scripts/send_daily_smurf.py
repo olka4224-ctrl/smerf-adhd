@@ -59,7 +59,8 @@ def main():
     title = "💙Jakim Smerfem dziś jesteś?"
     desc = chosen.get("description", "")
     url = f"{BASE_URL}/smerf_beata.html?id={chosen_id}&from=push"
-    icon_url = chosen.get("image_url") or f"{BASE_URL}/assets/{chosen_id:03d}.png"
+    icon_url = f"{BASE_URL}/assets/ikona.png"
+    smurf_image_url = chosen.get("image_url") or f"{BASE_URL}/assets/{chosen_id:03d}.png"
 
     for key in keys:
         payload = json.dumps(
@@ -69,6 +70,8 @@ def main():
                 "body": desc,
                 "url": url,
                 "icon": icon_url,
+                "image": smurf_image_url,
+                "sound": "typewriters",
                 "level": "timeSensitive",
             },
             ensure_ascii=False,
